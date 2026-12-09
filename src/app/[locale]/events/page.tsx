@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { PageIntro } from "@/components/seo/PageIntro";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api/client";
 import { type EventItem } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 function EventGrid({
   items,
@@ -21,9 +21,7 @@ function EventGrid({
 }) {
   if (items.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-        {empty}
-      </p>
+      <EmptyState>{empty}</EmptyState>
     );
   }
   return (
@@ -61,14 +59,9 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "events" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/events",
-  });
+  return translatedPageMetadata(locale, "events", "/events");
 }
 
 export default async function EventsPage({

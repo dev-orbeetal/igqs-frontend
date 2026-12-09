@@ -6,47 +6,49 @@ import type { CmsField, Option } from "@/lib/cms/types";
 // content/staff_serializers.py — it is what the API will actually reject.
 
 export const heroContentFields: CmsField[] = [
-  { type: "pair", name: "hero_title", label: "fHeroTitle", required: true },
-  { type: "pair", name: "hero_subtitle", label: "fHeroSubtitle", textarea: true, required: true },
+  { type: "pair", name: "hero_title", label: "fHeroTitle", required: true, arabic: true },
+  { type: "pair", name: "hero_subtitle", label: "fHeroSubtitle", textarea: true, required: true, arabic: true },
   { type: "image", name: "hero_image_url", fileName: "hero_image", label: "fHeroImage", hint: "heroImageHint" },
 ];
 
 export const homeSectionFields: CmsField[] = [
-  { type: "pair", name: "title", label: "fTitle", required: true },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true },
   { type: "number", name: "order", label: "fOrder" },
 ];
 
 export const homeStoryFields: CmsField[] = [
-  { type: "pair", name: "goals", label: "fDescription", textarea: true, rich: true, section: "sectionGoals", hint: "storyHint" },
-  { type: "pair", name: "about_preview", label: "fAboutPreview", textarea: true, rich: true, section: "sectionGoals", hint: "fallbackHint" },
-  { type: "pair", name: "beacon", label: "fDescription", textarea: true, rich: true, section: "sectionBeacon" },
-  { type: "pair", name: "welcome", label: "fWelcome", textarea: true, rich: true, section: "sectionBeacon", hint: "fallbackHint" },
-  { type: "pair", name: "dreams", label: "fDescription", textarea: true, rich: true, section: "sectionDreams" },
-  { type: "pair", name: "child_gain", label: "fDescription", textarea: true, rich: true, section: "sectionGain" },
-  { type: "pair", name: "holistic", label: "fDescription", textarea: true, rich: true, section: "sectionHolistic" },
+  { type: "pair", name: "goals", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionGoals", hint: "storyHint" },
+  { type: "pair", name: "about_preview", label: "fAboutPreview", textarea: true, rich: true, arabic: true, section: "sectionGoals", hint: "fallbackHint" },
+  { type: "pair", name: "beacon", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionBeacon" },
+  { type: "pair", name: "welcome", label: "fWelcome", textarea: true, rich: true, arabic: true, section: "sectionBeacon", hint: "fallbackHint" },
+  { type: "pair", name: "dreams", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionDreams" },
+  { type: "pair", name: "child_gain", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionGain" },
+  { type: "pair", name: "holistic", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionHolistic" },
 ];
 
 export const homePracticalFields: CmsField[] = [
-  { type: "pair", name: "admission_procedures", label: "fAdmissionProcedures", textarea: true, rich: true, section: "sectionPractical" },
-  { type: "pair", name: "tuition", label: "fTuition", textarea: true, rich: true, section: "sectionPractical" },
-  { type: "pair", name: "uniform", label: "fUniform", textarea: true, rich: true, section: "sectionPractical" },
+  { type: "pair", name: "admission_procedures", label: "fAdmissionProcedures", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
+  { type: "pair", name: "tuition", label: "fTuition", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
+  { type: "pair", name: "portal", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
+  { type: "pair", name: "fee_pay", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
+  { type: "pair", name: "uniform", label: "fUniform", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
 ];
 
 export const homePeopleFields: CmsField[] = [
   { type: "image", name: "chairman_photo_url", fileName: "chairman_photo", label: "fChairmanPhoto", section: "sectionChairman" },
-  { type: "pair", name: "chairman_name", label: "fChairmanName", section: "sectionChairman" },
-  { type: "pair", name: "chairman_title", label: "fDesignation", textarea: true, hint: "designationHint", section: "sectionChairman" },
-  { type: "pair", name: "chairman_message", label: "fChairmanMessage", textarea: true, rich: true, section: "sectionChairman" },
+  { type: "pair", name: "chairman_name", label: "fChairmanName", arabic: true, section: "sectionChairman" },
+  { type: "pair", name: "chairman_title", label: "fDesignation", textarea: true, hint: "designationHint", arabic: true, section: "sectionChairman" },
+  { type: "pair", name: "chairman_message", label: "fChairmanMessage", textarea: true, rich: true, arabic: true, section: "sectionChairman" },
   { type: "image", name: "principal_photo_url", fileName: "principal_photo", label: "fPrincipalPhoto", section: "sectionPrincipal" },
-  { type: "pair", name: "principal_name", label: "fPrincipalName", required: true, section: "sectionPrincipal" },
-  { type: "pair", name: "principal_title", label: "fDesignation", textarea: true, hint: "designationHint", required: true, section: "sectionPrincipal" },
-  { type: "pair", name: "principal_message", label: "fPrincipalMessage", textarea: true, rich: true, required: true, section: "sectionPrincipal" },
+  { type: "pair", name: "principal_name", label: "fPrincipalName", required: true, arabic: true, section: "sectionPrincipal" },
+  { type: "pair", name: "principal_title", label: "fDesignation", textarea: true, hint: "designationHint", required: true, arabic: true, section: "sectionPrincipal" },
+  { type: "pair", name: "principal_message", label: "fPrincipalMessage", textarea: true, rich: true, required: true, arabic: true, section: "sectionPrincipal" },
 ];
 
 export const highlightFields = (icons: Option[]): CmsField[] => [
   { type: "text", name: "value", label: "fValue", required: true, hint: "statValueHint" },
-  { type: "pair", name: "label", label: "fLabel", required: true },
+  { type: "pair", name: "label", label: "fLabel", required: true, arabic: true },
   { type: "select", name: "icon", label: "fIcon", options: icons },
   { type: "number", name: "order", label: "fOrder" },
 ];
@@ -56,7 +58,7 @@ export const highlightFields = (icons: Option[]): CmsField[] => [
 export const testimonialFields = (roles: Option[]): CmsField[] => [
   { type: "pair", name: "name", label: "fName", required: true },
   { type: "select", name: "role", label: "fWhoIsSpeaking", options: roles },
-  { type: "pair", name: "quote", label: "fQuote", textarea: true, rich: true, required: true },
+  { type: "pair", name: "quote", label: "fQuote", textarea: true, rich: true, required: true, arabic: true },
   { type: "datetime", name: "spoken_on", label: "fSpokenOn" },
   { type: "number", name: "rating", label: "fRating" },
   { type: "url", name: "facebook_url", label: "fFacebookProfile" },
@@ -65,20 +67,20 @@ export const testimonialFields = (roles: Option[]): CmsField[] => [
 ];
 
 export const whyFields = (icons: Option[]): CmsField[] => [
-  { type: "pair", name: "title", label: "fTitle", required: true },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true },
   { type: "image", name: "image_url", fileName: "image", label: "fPhoto" },
   { type: "select", name: "icon", label: "fIcon", options: icons },
   { type: "number", name: "order", label: "fOrder" },
 ];
 
 export const aboutFields: CmsField[] = [
-  { type: "pair", name: "introduction", label: "fIntroduction", textarea: true, rich: true, required: true, section: "sectionStory" },
-  { type: "pair", name: "history", label: "fHistory", textarea: true, rich: true, required: true, section: "sectionStory" },
-  { type: "pair", name: "vision", label: "fVision", textarea: true, rich: true, required: true, section: "sectionPurpose" },
-  { type: "pair", name: "mission", label: "fMission", textarea: true, rich: true, required: true, section: "sectionPurpose" },
-  { type: "pair", name: "quranic_approach", label: "fQuranicApproach", textarea: true, rich: true, required: true, section: "sectionPurpose" },
-  { type: "pair", name: "principal_message", label: "fPrincipalMessage", textarea: true, rich: true, required: true, section: "sectionPrincipal" },
+  { type: "pair", name: "introduction", label: "fIntroduction", textarea: true, rich: true, required: true, arabic: true, section: "sectionStory" },
+  { type: "pair", name: "history", label: "fHistory", textarea: true, rich: true, required: true, arabic: true, section: "sectionStory" },
+  { type: "pair", name: "vision", label: "fVision", textarea: true, rich: true, required: true, arabic: true, section: "sectionPurpose" },
+  { type: "pair", name: "mission", label: "fMission", textarea: true, rich: true, required: true, arabic: true, section: "sectionPurpose" },
+  { type: "pair", name: "quranic_approach", label: "fQuranicApproach", textarea: true, rich: true, required: true, arabic: true, section: "sectionPurpose" },
+  { type: "pair", name: "principal_message", label: "fPrincipalMessage", textarea: true, rich: true, required: true, arabic: true, section: "sectionPrincipal" },
 ];
 
 export const personPanelOptions = [
@@ -91,16 +93,16 @@ export const personPanelOptions = [
 
 export const leaderFields: CmsField[] = [
   { type: "image", name: "photo_url", fileName: "photo", label: "fPhoto", section: "sectionDetails" },
-  { type: "pair", name: "name", label: "fName", required: true, section: "sectionDetails" },
-  { type: "pair", name: "role", label: "fDesignation", textarea: true, hint: "designationHint", required: true, section: "sectionDetails" },
+  { type: "pair", name: "name", label: "fName", required: true, arabic: true, section: "sectionDetails" },
+  { type: "pair", name: "role", label: "fDesignation", textarea: true, hint: "designationHint", required: true, arabic: true, section: "sectionDetails" },
   { type: "select", name: "panel", label: "fPanel", options: personPanelOptions, required: true, section: "sectionDetails" },
-  { type: "pair", name: "bio", label: "fBio", textarea: true, rich: true, section: "sectionDetails" },
+  { type: "pair", name: "bio", label: "fBio", textarea: true, rich: true, arabic: true, section: "sectionDetails" },
   { type: "number", name: "order", label: "fOrder", section: "sectionPublishing" },
 ];
 
 export const facilityFields: CmsField[] = [
-  { type: "pair", name: "title", label: "fTitle", required: true, section: "sectionDetails" },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, section: "sectionDetails" },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true, section: "sectionDetails" },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true, section: "sectionDetails" },
   { type: "image", name: "image_url", fileName: "image", label: "fImage", section: "sectionMedia" },
   { type: "number", name: "order", label: "fOrder", section: "sectionPublishing" },
 ];
@@ -123,25 +125,25 @@ export const contactFields: CmsField[] = [
 
 export const admissionInfoFields: CmsField[] = [
   { type: "checkbox", name: "admission_open", label: "fAdmissionOpen" },
-  { type: "pair", name: "admission_announcement", label: "fAdmissionAnnouncement", textarea: true },
+  { type: "pair", name: "admission_announcement", label: "fAdmissionAnnouncement", textarea: true, arabic: true },
 ];
 
 export const eventFields: CmsField[] = [
   { type: "image", name: "image_url", fileName: "image", label: "fImage", hint: "eventImageHint" },
-  { type: "pair", name: "title", label: "fTitle", required: true, section: "sectionDetails" },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true, section: "sectionDetails" },
   { type: "pair", name: "location", label: "fLocation", required: true, section: "sectionDetails" },
   { type: "datetime", name: "start_at", label: "fStartAt", required: true, hint: "startAtHint", section: "sectionSchedule" },
   { type: "datetime", name: "end_at", label: "fEndAt", hint: "endAtHint", section: "sectionSchedule" },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, section: "sectionAboutEvent" },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true, section: "sectionAboutEvent" },
   { type: "checkbox", name: "is_published", label: "fPublished", section: "sectionPublishing" },
   { type: "text", name: "slug", label: "fSlug", hint: "slugHint", section: "sectionPublishing" },
 ];
 
 export const newsFields = (categories: Option[]): CmsField[] => [
   { type: "text", name: "slug", label: "fSlug", hint: "slugHint", section: "sectionDetails" },
-  { type: "pair", name: "title", label: "fTitle", required: true, section: "sectionDetails" },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true, section: "sectionDetails" },
   { type: "select", name: "category", label: "fCategory", options: categories, required: true, section: "sectionDetails" },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, section: "sectionDetails" },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true, section: "sectionDetails" },
   { type: "image", name: "featured_image_url", fileName: "featured_image", label: "fImage", section: "sectionMedia" },
   { type: "datetime", name: "published_at", label: "fPublishedAt", required: true, section: "sectionPublishing" },
   { type: "checkbox", name: "is_published", label: "fPublished", section: "sectionPublishing" },
@@ -150,8 +152,8 @@ export const newsFields = (categories: Option[]): CmsField[] => [
 
 export const gradeFields: CmsField[] = [
   { type: "text", name: "slug", label: "fSlug", hint: "slugHint", section: "sectionDetails" },
-  { type: "pair", name: "name", label: "fName", required: true, section: "sectionDetails" },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, section: "sectionDetails" },
+  { type: "pair", name: "name", label: "fName", required: true, arabic: true, section: "sectionDetails" },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true, section: "sectionDetails" },
   { type: "checkbox", name: "listed_on_curriculum", label: "fListedOnCurriculum", section: "sectionPublishing" },
   { type: "number", name: "order", label: "fOrder", section: "sectionPublishing" },
   { type: "checkbox", name: "open_for_admission", label: "fOpenForAdmission", section: "sectionAdmission" },
@@ -159,14 +161,14 @@ export const gradeFields: CmsField[] = [
 ];
 
 export const subjectFields = (categories: Option[]): CmsField[] => [
-  { type: "pair", name: "name", label: "fName", required: true },
+  { type: "pair", name: "name", label: "fName", required: true, arabic: true },
   { type: "select", name: "category", label: "fCategory", options: categories, required: true },
-  { type: "pair", name: "description", label: "fDescription", textarea: true },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, arabic: true },
   { type: "number", name: "order", label: "fOrder" },
 ];
 
 export const documentFields: CmsField[] = [
-  { type: "pair", name: "title", label: "fTitle", required: true },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true },
   { type: "image", name: "download_url", fileName: "file", label: "fFile", hint: "documentFileHint" },
   { type: "url", name: "file_url", label: "fFileUrl", hint: "documentUrlHint" },
   { type: "number", name: "order", label: "fOrder" },
@@ -174,9 +176,9 @@ export const documentFields: CmsField[] = [
 
 export const albumFields = (categories: Option[]): CmsField[] => [
   { type: "text", name: "slug", label: "fSlug", hint: "slugHint", section: "sectionDetails" },
-  { type: "pair", name: "title", label: "fTitle", required: true, section: "sectionDetails" },
+  { type: "pair", name: "title", label: "fTitle", required: true, arabic: true, section: "sectionDetails" },
   { type: "select", name: "category", label: "fCategory", options: categories, required: true, section: "sectionDetails" },
-  { type: "pair", name: "description", label: "fDescription", textarea: true, section: "sectionDetails" },
+  { type: "pair", name: "description", label: "fDescription", textarea: true, arabic: true, section: "sectionDetails" },
   { type: "image", name: "cover_image_url", fileName: "cover_image", label: "fCoverImage", section: "sectionMedia" },
   { type: "number", name: "order", label: "fOrder", section: "sectionPublishing" },
 ];

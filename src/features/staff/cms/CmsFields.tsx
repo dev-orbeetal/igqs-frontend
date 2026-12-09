@@ -30,6 +30,7 @@ export function CmsFields({
   errors = {},
   englishLabel,
   bengaliLabel,
+  arabicLabel = "العربية",
 }: {
   fields: CmsField[];
   values: Record<string, unknown>;
@@ -37,6 +38,7 @@ export function CmsFields({
   errors?: FieldErrors;
   englishLabel: string;
   bengaliLabel: string;
+  arabicLabel?: string;
 }) {
   const t = useTranslations("cms");
   const groups = groupFields(fields);
@@ -62,6 +64,7 @@ export function CmsFields({
                 errors={errors}
                 englishLabel={englishLabel}
                 bengaliLabel={bengaliLabel}
+                arabicLabel={arabicLabel}
               />
             ))}
           </div>

@@ -61,17 +61,30 @@ export function buildHomeContent(
   const heroImages = uniqueHeroImages([content?.hero_image_url, ...(home?.hero_images ?? [])]);
   const goals = filled(content?.goals, content?.about_preview);
   const beacon = filled(content?.beacon, content?.welcome);
+  const goalsTexts = content?.goals_texts;
+  const beaconTexts = content?.beacon_texts;
   const dreams = filled(content?.dreams);
+  const dreamsTexts = content?.dreams_texts;
   const gain = filled(content?.child_gain);
+  const gainTexts = content?.child_gain_texts;
   const holistic = filled(content?.holistic);
+  const holisticTexts = content?.holistic_texts;
   const proceduresNote = filled(content?.admission_procedures);
   const announcement = (site?.admission_announcement ?? "").trim();
   const announcementIsRules = Boolean(announcement && groupAdmission(announcement));
   const proceduresAreRules = Boolean(proceduresNote && groupAdmission(proceduresNote));
   const tuition = filled(content?.tuition);
+  const tuitionTexts = content?.tuition_texts;
   const uniform = filled(content?.uniform);
+  const uniformTexts = content?.uniform_texts;
+  const portal = filled(content?.portal);
+  const portalTexts = content?.portal_texts;
+  const feePay = filled(content?.fee_pay);
+  const feePayTexts = content?.fee_pay_texts;
   const vision = filled(aboutPage?.about?.vision);
   const mission = filled(aboutPage?.about?.mission);
+  const visionTexts = aboutPage?.about?.vision_texts;
+  const missionTexts = aboutPage?.about?.mission_texts;
   const facilities = aboutPage?.facilities ?? [];
   const fees = admission?.fees ?? [];
   const methods = admission?.methods ?? [];
@@ -91,18 +104,31 @@ export function buildHomeContent(
     newsItems,
     heroImages,
     goals,
+    goalsTexts,
     beacon,
+    beaconTexts,
     dreams,
+    dreamsTexts,
     gain,
+    gainTexts,
     holistic,
+    holisticTexts,
     proceduresNote,
     announcement,
     announcementIsRules,
     proceduresAreRules,
     tuition,
+    tuitionTexts,
     uniform,
+    uniformTexts,
+    portal,
+    portalTexts,
+    feePay,
+    feePayTexts,
     vision,
+    visionTexts,
     mission,
+    missionTexts,
     facilities,
     fees,
     methods,

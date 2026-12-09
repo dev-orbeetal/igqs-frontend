@@ -30,7 +30,7 @@ export function Footer({ site }: { site?: SiteSettings | null }) {
   const t = useTranslations("nav");
   const tf = useTranslations("footer");
   const locale = useLocale();
-  const year = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-US", { year: "numeric" }).format(new Date());
+  const year = new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : locale === "ar" ? "ar" : "en-US", { year: "numeric" }).format(new Date());
 
   const phones = [site?.phone_primary, site?.phone_secondary].filter((phone): phone is string => Boolean(phone));
   const emails = site?.email ? [site.email] : [];

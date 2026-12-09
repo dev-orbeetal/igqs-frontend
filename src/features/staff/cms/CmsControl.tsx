@@ -46,11 +46,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function LangMark({ code, label }: { code: "en" | "bn"; label: string }) {
+export function LangMark({ code, label }: { code: "en" | "bn" | "ar"; label: string }) {
   const tone =
     code === "en"
       ? "bg-igqs-green/10 text-igqs-green dark:bg-igqs-gold/15 dark:text-igqs-gold-soft"
-      : "bg-igqs-gold/20 text-igqs-ink dark:text-igqs-gold-soft";
+      : code === "ar"
+        ? "bg-igqs-forest/10 text-igqs-forest dark:bg-white/10 dark:text-igqs-cream"
+        : "bg-igqs-gold/20 text-igqs-ink dark:text-igqs-gold-soft";
   return (
     <span className="mb-1 flex items-center gap-2 text-xs font-semibold">
       <span className={`rounded-full px-2 py-0.5 uppercase tracking-wide ${tone}`}>{code}</span>
@@ -197,6 +199,7 @@ export function CmsControl({
   errors,
   englishLabel,
   bengaliLabel,
+  arabicLabel = "العربية",
 }: {
   field: CmsField;
   values: Record<string, unknown>;
@@ -204,6 +207,7 @@ export function CmsControl({
   errors: FieldErrors;
   englishLabel: string;
   bengaliLabel: string;
+  arabicLabel?: string;
 }) {
   const t = useTranslations("cms");
   const label = t(field.label);
@@ -212,6 +216,9 @@ export function CmsControl({
     const Control = field.textarea ? "textarea" : "input";
     const errorEn = errors[`${field.name}_en`];
     const errorBn = errors[`${field.name}_bn`];
+    const errorAr = errors[`${field.name}_ar`];
+    const names = { en: englishLabel, bn: bengaliLabel, ar: arabicLabel };
+    const messages = { en: errorEn, bn: errorBn, ar: errorAr };
     return (
       <div className="rounded-2xl border border-igqs-gold/20 bg-white p-4 dark:bg-[#10261e]">
         <p className="text-sm font-semibold">
@@ -222,10 +229,10 @@ export function CmsControl({
         <div className="mt-3 grid gap-4 md:grid-cols-2">
           {(["en", "bn"] as const).map((code) => {
             const key = `${field.name}_${code}`;
-            const message = code === "en" ? errorEn : errorBn;
+            const message = messages[code];
             return field.rich ? (
-              <div key={key} className="text-sm">
-                <LangMark code={code} label={code === "en" ? englishLabel : bengaliLabel} />
+              <div key={key} className="text-sm" dir="ltr">
+                <LangMark code={code} label={names[code]} />
                 <RichTextEditor
                   value={String(values[key] ?? "")}
                   invalid={Boolean(message)}
@@ -237,7 +244,7 @@ export function CmsControl({
               <PairInput
                 key={key}
                 code={code}
-                label={code === "en" ? englishLabel : bengaliLabel}
+                label={names[code]}
                 Control={Control}
                 textarea={field.textarea}
                 value={String(values[key] ?? "")}
@@ -247,6 +254,31 @@ export function CmsControl({
             );
           })}
         </div>
+        {field.arabic ? (
+          <div className="mt-4" dir="rtl">
+            {field.rich ? (
+              <div className="text-sm">
+                <LangMark code="ar" label={names.ar} />
+                <RichTextEditor
+                  value={String(values[`${field.name}_ar`] ?? "")}
+                  invalid={Boolean(messages.ar)}
+                  onChange={(next) => setValue(values, `${field.name}_ar`, next, onChange)}
+                />
+                <FieldError id={`${field.name}_ar-error`} message={messages.ar} />
+              </div>
+            ) : (
+              <PairInput
+                code="ar"
+                label={names.ar}
+                Control={Control}
+                textarea={field.textarea}
+                value={String(values[`${field.name}_ar`] ?? "")}
+                message={messages.ar}
+                onChange={(next) => setValue(values, `${field.name}_ar`, next, onChange)}
+              />
+            )}
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -349,7 +381,7 @@ function PairInput({
   message,
   onChange,
 }: {
-  code: "en" | "bn";
+  code: "en" | "bn" | "ar";
   label: string;
   Control: "input" | "textarea";
   textarea?: boolean;
@@ -359,8 +391,8 @@ function PairInput({
 }) {
   const errorId = useId();
   const invalid = Boolean(message);
-  return (
-    <label className="text-sm">
+    return (
+    <label className="text-sm" dir={code === "ar" ? "rtl" : "ltr"}>
       <LangMark code={code} label={label} />
       <Control
         className={textarea ? `${fieldClassFor(invalid)} min-h-28` : fieldClassFor(invalid)}

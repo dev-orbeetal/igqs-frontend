@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NewsGrid } from "@/features/content/NewsGrid";
 import { NEWS_CATEGORIES } from "@/features/content/categories";
@@ -6,20 +5,15 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { apiGet } from "@/lib/api/client";
 import type { NewsItem } from "@/lib/api/types";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "news" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/news",
-  });
+  return translatedPageMetadata(locale, "news", "/news");
 }
 
 export default async function NewsPage({

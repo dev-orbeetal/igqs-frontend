@@ -85,7 +85,7 @@ body {
   background-image:
     radial-gradient(ellipse 88% 42% at 50% -10%, rgb(212 176 106 / 0.16), transparent 58%),
     radial-gradient(ellipse 36% 28% at 100% 0%, rgb(20 90 67 / 0.34), transparent 60%),
-    url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e4c98a' stroke-opacity='0.09' stroke-width='0.8'%3E%3Cpath d='M44 10 L51 28 L70 35 L51 42 L44 60 L37 42 L18 35 L37 28 Z'/%3E%3Cpath d='M44 24 L48 34 L58 38 L48 42 L44 52 L40 42 L30 38 L40 34 Z'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e4c98a' stroke-opacity='0.045' stroke-width='0.8'%3E%3Cpath d='M44 10 L51 28 L70 35 L51 42 L44 60 L37 42 L18 35 L37 28 Z'/%3E%3Cpath d='M44 24 L48 34 L58 38 L48 42 L44 52 L40 42 L30 38 L40 34 Z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 88px 88px;
 }
 
@@ -96,6 +96,12 @@ body {
   --color-igqs-muted: #c9d4cc;
   --color-igqs-label: #e4c98a;
   --color-igqs-gold-soft: #f0e2bc;
+}
+
+/* Arabic pages also show English and Bangla sentences. Without this, a
+   full stop jumps to the front of those sentences. */
+html[dir="rtl"] :where(p, li, td, th, figcaption, dd, blockquote) {
+  unicode-bidi: plaintext;
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -129,6 +135,121 @@ select option,
 select optgroup {
   color: #000;
   background-color: #fff;
+}
+
+.font-ar {
+  font-family: var(--font-arabic), var(--font-outfit), sans-serif;
+  font-synthesis: none;
+  line-height: 1.9;
+}
+
+.font-ar :is(.font-display, .heading-strong, h1, h2, h3, h4):not(:lang(en)):not(:lang(bn)) {
+  font-family: var(--font-arabic), serif;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+.font-ar [lang="en"] {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: auto;
+  line-height: 1.7;
+}
+
+.font-ar :is(.font-display, .heading-strong, h1, h2, h3)[lang="en"] {
+  font-family: var(--font-cormorant), Georgia, serif;
+  line-height: 1.2;
+}
+
+.font-ar :where(
+  .eyebrow,
+  .tracking-wide,
+  .tracking-\[0\.18em\],
+  .tracking-\[0\.2em\],
+  .tracking-\[0\.22em\],
+  .tracking-\[0\.28em\],
+  .tracking-\[0\.35em\]
+) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tri-arabic,
+.tri-arabic .reading-prose,
+.tri-arabic .rich-prose {
+  font-family: var(--font-arabic), serif;
+  font-synthesis: none;
+  line-height: 2.55;
+}
+
+.tri-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.425rem;
+}
+
+.tri-card {
+  border: 1px solid rgb(196 163 90 / 0.38);
+  border-radius: 1.15rem;
+  background: rgb(255 252 247 / 0.82);
+  padding: 0.8rem 0.9rem 0.95rem;
+}
+
+.tri-card.is-preferred {
+  border-color: rgb(15 61 48 / 0.55);
+  border-inline-start-width: 3px;
+  border-inline-start-color: #0f3d30;
+  background: rgb(15 61 48 / 0.07);
+}
+
+.tri-card > .tri-clip {
+  margin-top: 0;
+}
+
+:is(.dark, .bg-igqs-forest, .band-green, .on-dark, .section-forest) .tri-card {
+  border-color: rgb(228 201 138 / 0.28);
+  background: rgb(255 255 255 / 0.05);
+}
+
+:is(.dark, .bg-igqs-forest, .band-green, .on-dark, .section-forest) .tri-card.is-preferred {
+  border-color: #2f9e6b;
+  border-inline-start-color: #7dcea0;
+  background: rgb(18 92 68 / 0.42);
+}
+
+@media (min-width: 640px) {
+  .tri-card {
+    padding: 0.95rem 1.15rem 1.05rem;
+  }
+}
+
+.tri-clip {
+  overflow: hidden;
+  transition: max-height 360ms ease;
+}
+
+.tri-fill {
+  width: 100%;
+  max-width: none !important;
+}
+
+.tri-fill .reading-prose,
+.tri-fill .rich-prose,
+.tri-fill .reading-prose > p,
+.tri-fill .rich-prose :where(p, li) {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.tri-chevron {
+  transition: transform 360ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri-clip,
+  .tri-chevron {
+    transition: none;
+  }
 }
 
 .font-bn {
@@ -670,7 +791,7 @@ select optgroup {
 
 .section-cream {
   background-color: #f8f4ec;
-  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.16' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
 
@@ -701,7 +822,7 @@ select optgroup {
 
 .band-flow > .band:nth-child(even) {
   background-color: #f8f4ec;
-  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.16' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
 }
 
@@ -1195,7 +1316,7 @@ html:not(.dark) :is(.section-white, .band-flow > .band:nth-child(odd)) :is(.surf
   background-image:
     radial-gradient(circle at 18% 18%, rgb(196 163 90 / 0.1), transparent 26%),
     radial-gradient(circle at 84% 0%, rgb(15 61 48 / 0.1), transparent 30%),
-    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.16' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 80px 80px;
 }
 
@@ -1204,14 +1325,14 @@ html:not(.dark) :is(.section-white, .band-flow > .band:nth-child(odd)) :is(.surf
   background-image:
     radial-gradient(circle at 18% 18%, rgb(196 163 90 / 0.07), transparent 26%),
     radial-gradient(circle at 84% 0%, rgb(26 92 69 / 0.16), transparent 30%),
-    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.12' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.06' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .pattern-geo-dark {
   background-image:
     radial-gradient(circle at 12% 20%, rgb(196 163 90 / 0.12), transparent 28%),
     radial-gradient(circle at 88% 8%, rgb(232 215 168 / 0.06), transparent 26%),
-    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.14' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c4a35a' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpath d='M40 8 L47 25 L64 32 L47 39 L40 56 L33 39 L16 32 L33 25 Z'/%3E%3Cpath d='M40 20 L44 30 L54 34 L44 38 L40 48 L36 38 L26 34 L36 30 Z'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 80px 80px;
 }
 
@@ -1628,16 +1749,41 @@ html:not(.dark) :is(.section-white, .band-flow > .band:nth-child(odd)) :is(.surf
 
 .rich-prose,
 .reading-prose {
+  width: 100%;
+  max-width: none;
   overflow-wrap: break-word;
   line-height: 1.75;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .reading-prose > p {
   margin: 0;
 }
 
-.reading-prose > p + p {
+.reading-prose > p + p,
+.reading-prose > .reading-list {
   margin-top: 1em;
+}
+
+.reading-prose .reading-list {
+  margin: 0.85em 0 0;
+  padding-inline-start: 1.35rem;
+  list-style: disc;
+}
+
+.reading-prose .reading-list:first-child {
+  margin-top: 0;
+}
+
+.reading-prose .reading-list li {
+  display: list-item;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.reading-prose .reading-list li + li {
+  margin-top: 0.35rem;
 }
 
 .is-quote > p:first-child::before {
@@ -1679,7 +1825,7 @@ html:not(.dark) :is(.section-white, .band-flow > .band:nth-child(odd)) :is(.surf
 }
 
 .rich-prose :where(ul, ol) {
-  padding-left: 1.25rem;
+  padding-inline-start: 1.25rem;
 }
 
 .rich-prose li + li {
@@ -1698,6 +1844,13 @@ html:not(.dark) :is(.section-white, .band-flow > .band:nth-child(odd)) :is(.surf
   border-left: 3px solid var(--color-igqs-gold);
   padding-left: 0.9rem;
   font-style: italic;
+}
+
+.tri-clip .rich-prose blockquote {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-style: inherit;
 }
 
 .font-bn .rich-prose blockquote {

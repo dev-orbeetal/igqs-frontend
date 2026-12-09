@@ -12,6 +12,7 @@ export function useCmsCopy() {
     t,
     english: t("english"),
     bengali: t("bengali"),
+    arabic: t("arabic"),
     save: t("save"),
     saving: t("saving"),
     saved: t("saved"),

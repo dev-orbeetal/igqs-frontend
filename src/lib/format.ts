@@ -14,8 +14,14 @@ export function newsCategoryKey(category: string) {
     : "news";
 }
 
+export function dateLocale(locale: string) {
+  if (locale === "bn") return "bn-BD";
+  if (locale === "ar") return "ar";
+  return "en-GB";
+}
+
 export function formatDate(iso: string, locale: string, withTime = false) {
-  return new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-GB", {
+  return new Intl.DateTimeFormat(dateLocale(locale), {
     dateStyle: "medium",
     timeStyle: withTime ? "short" : undefined,
   }).format(new Date(iso));
@@ -35,5 +41,5 @@ export function telHref(phone: string) {
 export function formatAmountNumber(amount: number | string, locale: string) {
   const value = Number(amount);
   if (!Number.isFinite(value)) return String(amount);
-  return value.toLocaleString(locale === "bn" ? "bn-BD" : "en-GB");
+  return value.toLocaleString(dateLocale(locale));
 }

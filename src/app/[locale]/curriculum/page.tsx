@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   BookMarked,
@@ -15,14 +14,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FormattedText } from "@/components/content/FormattedText";
+import { PersonIdentity } from "@/components/content/PersonIdentity";
+import { TrilingualText } from "@/components/content/TrilingualText";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { PageIntro } from "@/components/seo/PageIntro";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/PageHero";
 import { DetailsText } from "@/features/home/DetailsText";
-import { PersonIdentity } from "@/features/home/HomeSections";
 import { apiGet } from "@/lib/api/client";
 import { type AboutPayload, type Grade } from "@/lib/api/types";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 type Teacher = AboutPayload["leadership"][number];
 type CategoryKey = "quranic" | "islamic" | "general" | "cocurricular";
@@ -40,14 +41,9 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "curriculum" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/curriculum",
-  });
+  return translatedPageMetadata(locale, "curriculum", "/curriculum");
 }
 
 export default async function CurriculumPage({
@@ -119,9 +115,7 @@ export default async function CurriculumPage({
 
         {listed.length === 0 ? (
           <section className="section-white section-pad">
-            <p className="section-shell rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-              {t("empty")}
-            </p>
+            <EmptyState className="section-shell">{t("empty")}</EmptyState>
           </section>
         ) : (
           <section className="section-white section-pad">
@@ -183,7 +177,13 @@ function GradePanel({
         </span>
         <div className="min-w-0">
           <h2 className="font-display text-3xl text-igqs-forest dark:text-igqs-gold-soft">{grade.name}</h2>
-          <FormattedText text={grade.description} className="mt-2 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-igqs-muted" />
+          {grade.description_texts?.ar ? (
+            <div className="mt-3 w-full">
+              <TrilingualText texts={grade.description_texts} />
+            </div>
+          ) : (
+            <FormattedText text={grade.description} className="mt-2 w-full whitespace-pre-line text-sm leading-relaxed text-igqs-muted" />
+          )}
         </div>
       </div>
       <div className="grid gap-4 p-6 md:grid-cols-2 md:p-8">

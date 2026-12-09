@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Link } from "@/i18n/navigation";
 import type { NewsItem } from "@/lib/api/types";
 import { formatDate, newsCategoryKey } from "@/lib/format";
@@ -17,9 +18,7 @@ export async function NewsGrid({
   return (
     <>
       {(posts?.length ?? 0) === 0 && (
-        <p className="rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-          {t("empty")}
-        </p>
+        <EmptyState>{t("empty")}</EmptyState>
       )}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {posts?.map((post, index) => (

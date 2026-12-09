@@ -1,23 +1,17 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GalleryGrid } from "@/features/content/GalleryGrid";
 import { PageIntro } from "@/components/seo/PageIntro";
 import { apiGet } from "@/lib/api/client";
 import { type GalleryAlbum } from "@/lib/api/types";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "gallery" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/gallery",
-  });
+  return translatedPageMetadata(locale, "gallery", "/gallery");
 }
 
 export default async function GalleryPage({

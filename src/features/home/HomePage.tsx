@@ -102,13 +102,27 @@ export async function HomePage({
     heroImages,
     sections,
     goals,
+    goalsTexts,
     beacon,
+    beaconTexts,
     dreams,
+    dreamsTexts,
     gain,
+    gainTexts,
+    holistic,
+    holisticTexts,
     tuition,
+    tuitionTexts,
     uniform,
+    uniformTexts,
+    portal,
+    portalTexts,
+    feePay,
+    feePayTexts,
     vision,
+    visionTexts,
     mission,
+    missionTexts,
     facilities,
     messageHeading,
   } = view;
@@ -151,7 +165,7 @@ export async function HomePage({
 
       {sections.length === 0 && goals ? (
         <HomeBand id="goals" title={t("home.goals")} tone="cream">
-          <Prose>{goals}</Prose>
+          <Prose texts={goalsTexts}>{goals}</Prose>
         </HomeBand>
       ) : null}
 
@@ -160,6 +174,7 @@ export async function HomePage({
           id="beacon"
           title={t("home.beacon")}
           body={beacon}
+          texts={beaconTexts}
           image="/home/beacon.jpg"
           imageAlt={t("home.beacon")}
         />
@@ -174,6 +189,7 @@ export async function HomePage({
             name: content?.chairman_name,
             title: content?.chairman_title,
             message: content?.chairman_message,
+            texts: content?.chairman_message_texts,
             photo: content?.chairman_photo_url,
           },
           {
@@ -181,6 +197,7 @@ export async function HomePage({
             name: content?.principal_name,
             title: content?.principal_title,
             message: content?.principal_message,
+            texts: content?.principal_message_texts,
             photo: content?.principal_photo_url,
           },
         ]}
@@ -192,8 +209,10 @@ export async function HomePage({
         <VisionMission
           visionTitle={t("home.vision")}
           vision={vision}
+          visionTexts={visionTexts}
           missionTitle={t("home.mission")}
           mission={mission}
+          missionTexts={missionTexts}
         />
       ) : null}
 
@@ -253,15 +272,27 @@ export async function HomePage({
         </div>
       </section>
 
+      {sections.length === 0 && portal ? (
+        <HomeBand id="portal" title={t("home.portal")} tone="white">
+          <Prose texts={portalTexts}>{portal}</Prose>
+        </HomeBand>
+      ) : null}
+
+      {sections.length === 0 && feePay ? (
+        <HomeBand id="fee-pay" title={t("home.onlinePay")} tone="cream">
+          <Prose texts={feePayTexts}>{feePay}</Prose>
+        </HomeBand>
+      ) : null}
+
       {sections.length === 0 && tuition ? (
         <HomeBand id="tuition" title={t("home.tuition")} tone="white">
-          <Prose>{tuition}</Prose>
+          <Prose texts={tuitionTexts}>{tuition}</Prose>
         </HomeBand>
       ) : null}
 
       {sections.length === 0 && uniform ? (
         <HomeBand id="uniform" title={t("home.uniform")} tone="white">
-          <Prose>{uniform}</Prose>
+          <Prose texts={uniformTexts}>{uniform}</Prose>
         </HomeBand>
       ) : null}
 
@@ -273,17 +304,23 @@ export async function HomePage({
 
       {sections.length === 0 && dreams ? (
         <HomeBand id="dreams" title={t("home.dreams")} tone="cream">
-          <Prose>{dreams}</Prose>
+          <Prose texts={dreamsTexts}>{dreams}</Prose>
         </HomeBand>
       ) : null}
 
       {sections.length === 0 && gain ? (
         <HomeBand id="gain" title={t("home.gain")} tone="white">
-          <Prose>{gain}</Prose>
+          <Prose texts={gainTexts}>{gain}</Prose>
         </HomeBand>
       ) : null}
 
       <CulturalSection />
+
+      {sections.length === 0 && holistic ? (
+        <HomeBand id="benefits" title={t("home.benefits")} tone="white">
+          <Prose texts={holisticTexts}>{holistic}</Prose>
+        </HomeBand>
+      ) : null}
 
       <div className="band-flow">
       {grades.length > 0 ? (

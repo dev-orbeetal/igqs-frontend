@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import type { SiteSettings } from "@/lib/api/types";
 
 export const SITE_ORIGIN = (
@@ -85,6 +86,16 @@ export function publicPageMetadata({
       images: imageUrl ? [imageUrl] : ["/opengraph-image"],
     },
   };
+}
+
+/** Title and description come from the same message namespace as the page. */
+export async function translatedPageMetadata(locale: string, namespace: string, path: string) {
+  const t = await getTranslations({ locale, namespace });
+  return publicPageMetadata({
+    title: t("title"),
+    description: t("metaDescription"),
+    path,
+  });
 }
 
 export function breadcrumbList(crumbs: Crumb[]) {

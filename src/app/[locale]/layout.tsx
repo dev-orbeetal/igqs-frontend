@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Amiri_Quran, Cormorant_Garamond, Outfit } from "next/font/google";
 import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HideOnStaff } from "@/components/layout/HideOnStaff";
+import { LanguagePrompt } from "@/components/locale/LanguagePrompt";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
@@ -30,6 +31,13 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-cormorant",
+});
+
+const amiriQuran = Amiri_Quran({
+  subsets: ["arabic"],
+  weight: "400",
+  variable: "--font-arabic",
+  display: "swap",
 });
 
 const bornomala = localFont({
@@ -76,7 +84,7 @@ export async function generateMetadata({
       siteName: title,
       title,
       description,
-      locale: locale === "bn" ? "bn_BD" : "en_US",
+      locale: locale === "bn" ? "bn_BD" : locale === "ar" ? "ar" : "en_US",
     },
     twitter: {
       card: "summary_large_image",
@@ -107,10 +115,15 @@ export default async function LocaleLayout({
   const site = adminSite || staffRoute ? null : await apiGet<SiteSettings>("/api/site/", locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
       <body
-        className={`${outfit.variable} ${cormorant.variable} ${bornomala.variable} ${
-          locale === "bn" ? "font-bn" : "font-sans"
+        className={`${outfit.variable} ${cormorant.variable} ${bornomala.variable} ${amiriQuran.variable} ${
+          locale === "bn" ? "font-bn" : locale === "ar" ? "font-ar" : "font-sans"
         }`}
       >
         <ThemeProvider>
@@ -128,6 +141,7 @@ export default async function LocaleLayout({
             <HideOnStaff adminSite={adminSite}>
               <Footer site={site} />
               <WhatsAppFloat href={site?.whatsapp_url} />
+              <LanguagePrompt />
             </HideOnStaff>
           </NextIntlClientProvider>
         </ThemeProvider>

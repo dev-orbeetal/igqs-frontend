@@ -8,7 +8,7 @@ import { groupAdmission } from "@/lib/prose";
 const DESCRIPTION_LINES = 3;
 
 export const HOME_PROSE =
-  "max-w-3xl whitespace-pre-line text-sm leading-relaxed text-igqs-ink/90 dark:text-igqs-sand/90";
+  "w-full whitespace-pre-line text-sm leading-relaxed text-igqs-ink/90 dark:text-igqs-sand/90";
 
 function DetailsSummary({ kind = "details" }: { kind?: "details" | "more" }) {
   const t = useTranslations("common");

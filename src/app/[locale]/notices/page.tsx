@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NOTICE_TOPICS } from "@/features/content/categories";
 import { NoticeList } from "@/features/content/NoticeList";
@@ -6,20 +5,15 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { apiGet } from "@/lib/api/client";
 import type { NewsItem } from "@/lib/api/types";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "noticesPage" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/notices",
-  });
+  return translatedPageMetadata(locale, "noticesPage", "/notices");
 }
 
 export default async function NoticesPage({

@@ -141,8 +141,15 @@ export type Grade = {
   slug: string;
   name: string;
   description: string;
+  description_texts?: LocaleText;
   subjects: { id: number; name: string; category: string; description: string }[];
   documents: { id: number; title: string; download_url: string }[];
+};
+
+export type LocaleText = {
+  bn: string;
+  en: string;
+  ar: string;
 };
 
 export type HomePayload = {
@@ -155,19 +162,32 @@ export type HomePayload = {
     principal_name: string;
     principal_title: string;
     principal_message: string;
+    principal_message_texts?: LocaleText;
     principal_photo_url: string;
     chairman_name?: string;
     chairman_title?: string;
     chairman_message?: string;
+    chairman_message_texts?: LocaleText;
     chairman_photo_url?: string;
     goals?: string;
+    goals_texts?: LocaleText;
     beacon?: string;
+    beacon_texts?: LocaleText;
     dreams?: string;
+    dreams_texts?: LocaleText;
     child_gain?: string;
+    child_gain_texts?: LocaleText;
     holistic?: string;
+    holistic_texts?: LocaleText;
     admission_procedures?: string;
     tuition?: string;
+    tuition_texts?: LocaleText;
     uniform?: string;
+    uniform_texts?: LocaleText;
+    portal?: string;
+    portal_texts?: LocaleText;
+    fee_pay?: string;
+    fee_pay_texts?: LocaleText;
   };
   hero_images: string[];
   sections?: { id: number; title: string; description: string }[];
@@ -193,18 +213,26 @@ export type HomePayload = {
 export type AboutPayload = {
   about: {
     introduction: string;
+    introduction_texts?: LocaleText;
     vision: string;
+    vision_texts?: LocaleText;
     mission: string;
+    mission_texts?: LocaleText;
     history: string;
+    history_texts?: LocaleText;
     quranic_approach: string;
+    quranic_approach_texts?: LocaleText;
     principal_message: string;
+    principal_message_texts?: LocaleText;
     chairman_message?: string;
+    chairman_message_texts?: LocaleText;
   };
   leadership: {
     id: number;
     name: string;
     role: string;
     bio: string;
+    bio_texts?: LocaleText;
     photo_url: string;
     panel: "chairman" | "principal" | "director" | "teacher" | "advisor";
   }[];

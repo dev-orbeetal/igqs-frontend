@@ -42,7 +42,7 @@ export function HeroIntro({
       {subtitle ? (
         <div className="reveal-now pointer-events-auto" style={{ "--reveal-delay": "480ms" } as React.CSSProperties}>
           <div className="heading-rule rule-draw-now mt-4 sm:mt-5" style={{ "--reveal-delay": "840ms" } as React.CSSProperties} />
-          <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-igqs-cream/90 sm:mt-5 sm:text-lg">{subtitle}</p>
+          <p dir="auto" className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-igqs-cream/90 sm:mt-5 sm:text-lg">{subtitle}</p>
         </div>
       ) : null}
       <div

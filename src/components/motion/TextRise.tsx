@@ -3,6 +3,21 @@ import type { CSSProperties, ElementType } from "react";
 const MAX_WORD_STEPS = 10;
 const WORD_STEP_MS = 84;
 
+function langOf(text: string) {
+  const letter = [...text].find((char) => /\p{L}/u.test(char));
+  if (!letter) return "en";
+  const code = letter.codePointAt(0) ?? 0;
+  if (
+    (code >= 0x0600 && code <= 0x08ff) ||
+    (code >= 0xfb50 && code <= 0xfdff) ||
+    (code >= 0xfe70 && code <= 0xfeff)
+  ) {
+    return "ar";
+  }
+  if (code >= 0x0980 && code <= 0x09ff) return "bn";
+  return "en";
+}
+
 /**
  * Word-by-word rise for headings. The full string stays in the HTML, so the
  * title is readable without JavaScript and by assistive tech. Motion is
@@ -37,6 +52,8 @@ export function TextRise({
   return (
     <Tag
       id={id}
+      dir="auto"
+      lang={langOf(text)}
       className={classes}
       data-reveal={immediate ? undefined : "words"}
       suppressHydrationWarning={immediate ? undefined : true}

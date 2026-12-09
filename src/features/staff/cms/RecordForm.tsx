@@ -48,6 +48,7 @@ export function RecordForm({
         errors={fieldErrors}
         englishLabel={copy.english}
         bengaliLabel={copy.bengali}
+        arabicLabel={copy.arabic}
       />
       <FormError message={summary} extra={unplaced} />
       <FormActions

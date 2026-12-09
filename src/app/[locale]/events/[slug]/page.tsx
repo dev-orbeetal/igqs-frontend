@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
-import { notFound } from "next/navigation";
+import { CoverImage } from "@/components/content/CoverImage";
 import { FormattedText } from "@/components/content/FormattedText";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageIntro } from "@/components/seo/PageIntro";
 import { Link } from "@/i18n/navigation";
-import { apiGet } from "@/lib/api/client";
+import { apiGet, requireRecord } from "@/lib/api/client";
 import { type EventItem } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { eventJsonLd, NOINDEX, publicPageMetadata } from "@/lib/seo";
@@ -37,15 +36,12 @@ export default async function EventDetailPage({
   setRequestLocale(locale);
   const t = await getTranslations("events");
   const nav = await getTranslations("nav");
-  const event = await apiGet<EventItem>(`/api/events/${slug}/`, locale);
-  // apiGet returns null for a failed request as well as a missing record, so
-  // confirm the event really is absent before showing a 404 — a transient API
-  // outage used to be reported to visitors as "this event doesn't exist".
-  if (!event) {
-    const list = await apiGet<{ upcoming: EventItem[]; previous: EventItem[] }>("/api/events/", locale);
-    if (list) notFound();
-    throw new Error(`Events API unavailable while loading "${slug}"`);
-  }
+  const event = await requireRecord(
+    await apiGet<EventItem>(`/api/events/${slug}/`, locale),
+    "/api/events/",
+    locale,
+    `Events API unavailable while loading "${slug}"`,
+  );
 
   return (
     <div>
@@ -71,23 +67,19 @@ export default async function EventDetailPage({
           })}
         />
       ) : null}
-      <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <article className="section-shell py-16">
         <FadeIn>
           <Link href="/events" className="link-gold inline-block">
             ← {t("backToEvents")}
           </Link>
-          {event.image && (
-            <div className="img-frame mt-6 mb-8 h-80 rounded-3xl">
-              <Image src={event.image} alt={event.title} fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
-            </div>
-          )}
+          {event.image ? <CoverImage src={event.image} alt={event.title} /> : null}
           <p className="mt-6 text-sm text-igqs-forest dark:text-igqs-gold">
             {t("when")}: {formatDate(event.start_at, locale, true)}
           </p>
           <p className="mt-1 text-sm text-igqs-muted">
             {t("location")}: {event.location}
           </p>
-          <FormattedText text={event.description} className="mt-8 max-w-prose whitespace-pre-line text-lg leading-relaxed" />
+          <FormattedText text={event.description} className="mt-8 w-full whitespace-pre-line text-lg leading-relaxed" />
         </FadeIn>
       </article>
     </div>

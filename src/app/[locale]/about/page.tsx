@@ -1,29 +1,28 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
+import { LocaleCopy, hasLocaleCopy } from "@/components/content/LocaleCopy";
+import { PersonIdentity } from "@/components/content/PersonIdentity";
+import { TrilingualText, type LocaleText } from "@/components/content/TrilingualText";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { DetailsText } from "@/features/home/DetailsText";
-import { PersonIdentity } from "@/features/home/HomeSections";
 import { PageIntro } from "@/components/seo/PageIntro";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/PageHero";
+import { DetailsText } from "@/features/home/DetailsText";
 import { apiGet } from "@/lib/api/client";
 import { type AboutPayload } from "@/lib/api/types";
+import { translatedPageMetadata } from "@/lib/seo";
 
 type Person = AboutPayload["leadership"][number];
-import { publicPageMetadata } from "@/lib/seo";
+
+const PROSE = "w-full text-lg leading-relaxed text-igqs-muted dark:text-igqs-sand/80";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/about",
-  });
+  return translatedPageMetadata(locale, "about", "/about");
 }
 
 export default async function AboutPage({
@@ -69,10 +68,7 @@ export default async function AboutPage({
           <div>
             <SectionHeading title={t("introduction")} />
             <FadeIn>
-              <DetailsText
-                text={about.introduction}
-                className="max-w-prose whitespace-pre-line text-lg leading-relaxed text-igqs-muted dark:text-igqs-sand/80"
-              />
+              <LocaleCopy text={about.introduction} texts={about.introduction_texts} className={PROSE} />
             </FadeIn>
           </div>
           <FadeIn delay={0.1} variant="right" className="img-frame-offset mb-4 ml-4 sm:ml-5">
@@ -88,47 +84,42 @@ export default async function AboutPage({
           </FadeIn>
         </section>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="flex flex-col gap-6">
           <FadeIn className="rounded-3xl bg-igqs-forest p-8 text-igqs-cream">
             <h2 className="font-display text-3xl text-igqs-gold">{t("vision")}</h2>
-            <DetailsText text={about.vision} className="mt-4 max-w-prose whitespace-pre-line leading-relaxed" />
+            <LocaleCopy
+              text={about.vision}
+              texts={about.vision_texts}
+              className="mt-4 w-full leading-relaxed text-igqs-cream"
+            />
           </FadeIn>
           <FadeIn delay={0.08} className="rounded-3xl border border-igqs-gold/25 p-8">
             <h2 className="font-display text-3xl text-igqs-forest dark:text-igqs-gold-soft">
               {t("mission")}
             </h2>
-            <DetailsText
-              text={about.mission}
-              className="mt-4 max-w-prose whitespace-pre-line leading-relaxed text-igqs-muted dark:text-igqs-sand/80"
-            />
+            <LocaleCopy text={about.mission} texts={about.mission_texts} className="mt-4 w-full leading-relaxed" />
           </FadeIn>
         </div>
 
         <section>
           <SectionHeading title={t("history")} />
           <FadeIn>
-            <DetailsText
-              text={about.history}
-              className="max-w-prose whitespace-pre-line text-lg leading-relaxed text-igqs-muted dark:text-igqs-sand/80"
-            />
+            <LocaleCopy text={about.history} texts={about.history_texts} className={PROSE} />
           </FadeIn>
         </section>
 
         <section>
           <SectionHeading title={t("quranic")} />
           <FadeIn>
-            <DetailsText
-              text={about.quranic_approach}
-              className="max-w-prose whitespace-pre-line text-lg leading-relaxed text-igqs-muted dark:text-igqs-sand/80"
-            />
+            <LocaleCopy text={about.quranic_approach} texts={about.quranic_approach_texts} className={PROSE} />
           </FadeIn>
         </section>
 
         <section>
           <SectionHeading title={t("chairAndPrincipal")} />
-          <div className="grid gap-6 lg:grid-cols-2">
-            <FeaturedPerson person={chairman} message={chairmanMessage} />
-            <FeaturedPerson person={principal} message={principalMessage} />
+          <div className="flex flex-col gap-6">
+            <FeaturedPerson person={chairman} message={chairmanMessage} texts={about.chairman_message_texts} />
+            <FeaturedPerson person={principal} message={principalMessage} texts={about.principal_message_texts} />
           </div>
         </section>
 
@@ -136,14 +127,12 @@ export default async function AboutPage({
           <PeoplePanel title={t("directors")} people={directors} empty={t("emptyDirectors")} />
         )}
         <PeoplePanel title={t("teachers")} people={teachers} empty={t("emptyTeachers")} />
-        <PeoplePanel title={t("advisors")} people={advisors} empty={t("emptyAdvisors")} />
+        <PeoplePanel title={t("advisors")} people={advisors} empty={t("emptyAdvisors")} stacked />
 
         <section>
           <SectionHeading title={t("facilities")} />
           {data.facilities.length === 0 && (
-            <p className="rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-              {t("emptyFacilities")}
-            </p>
+            <EmptyState>{t("emptyFacilities")}</EmptyState>
           )}
           <div className="grid gap-6 md:grid-cols-2">
             {data.facilities.map((item, index) => (
@@ -172,7 +161,15 @@ export default async function AboutPage({
   );
 }
 
-function FeaturedPerson({ person, message }: { person?: Person; message: string }) {
+function FeaturedPerson({
+  person,
+  message,
+  texts,
+}: {
+  person?: Person;
+  message: string;
+  texts?: LocaleText;
+}) {
   if (!person && !message) return null;
   return (
     <FadeIn className="rounded-3xl border border-igqs-gold/25 bg-igqs-sand/40 p-6 sm:p-8 dark:bg-white/5">
@@ -184,33 +181,52 @@ function FeaturedPerson({ person, message }: { person?: Person; message: string 
           designation={person.role}
         />
       ) : null}
-      {message ? (
+      {hasLocaleCopy(texts) ? (
+        <TrilingualText
+          texts={texts}
+          quote
+          className={`${person ? "mt-5" : ""} principal-quote w-full text-base leading-relaxed text-igqs-forest dark:text-igqs-gold-soft`}
+        />
+      ) : message ? (
         <DetailsText
           text={message}
           toggle="more"
           lines={6}
           quote
-          className={`${person ? "mt-5" : ""} principal-quote max-w-prose text-base leading-relaxed text-igqs-forest dark:text-igqs-gold-soft`}
+          className={`${person ? "mt-5" : ""} principal-quote w-full text-base leading-relaxed text-igqs-forest dark:text-igqs-gold-soft`}
         />
       ) : null}
     </FadeIn>
   );
 }
 
-function PeoplePanel({ title, people, empty }: { title: string; people: Person[]; empty: string }) {
+function PeoplePanel({
+  title,
+  people,
+  empty,
+  stacked = false,
+}: {
+  title: string;
+  people: Person[];
+  empty: string;
+  stacked?: boolean;
+}) {
   return (
     <section>
       <SectionHeading title={title} />
       {people.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-          {empty}
-        </p>
+        <EmptyState>{empty}</EmptyState>
       ) : (
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className={stacked ? "flex flex-col gap-6" : "grid gap-6 md:grid-cols-3"}>
           {people.map((person, index) => (
             <FadeIn key={person.id} delay={index * 0.08} className="hover-lift rounded-3xl border border-igqs-gold/20 bg-white p-5 night-card">
               <PersonIdentity photo={person.photo_url} photoAlt={person.name} name={person.name} designation={person.role} />
-              {person.bio ? (
+              {person.bio_texts?.ar.trim() ? (
+                <TrilingualText
+                  texts={person.bio_texts}
+                  className="mt-4 text-sm leading-relaxed text-igqs-muted"
+                />
+              ) : person.bio ? (
                 <DetailsText text={person.bio} className="mt-4 whitespace-pre-line text-sm leading-relaxed text-igqs-muted" />
               ) : null}
             </FadeIn>

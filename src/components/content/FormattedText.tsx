@@ -120,6 +120,53 @@ export function plainParagraphs(value: string): string[] {
   return parts.length > 0 ? parts : [normalized];
 }
 
+const MARKED_BULLET = /^(?:[•●▪►‣·]|[-*–—])\s+(.+)$/;
+const LABEL_BULLET = /^([^:\n]{1,42}):\s+(\S.*)$/;
+
+export type ReadingBlock =
+  | { kind: "p"; text: string }
+  | { kind: "ul"; items: string[] };
+
+/** Marked lines and stacked "Label: detail" lines become a real list. */
+export function readingBlocks(value: string): ReadingBlock[] {
+  const blocks: ReadingBlock[] = [];
+  for (const paragraph of plainParagraphs(value)) {
+    const lines = paragraph.split("\n").map((line) => line.trim()).filter(Boolean);
+    const marked = lines.map((line) => line.match(MARKED_BULLET)?.[1] ?? null);
+    const labels = lines.map((line) => {
+      const match = line.match(LABEL_BULLET);
+      return match ? `${match[1].trim()}: ${match[2].trim()}` : null;
+    });
+    let prose: string[] = [];
+    let items: string[] | null = null;
+    const flushProse = () => {
+      if (!prose.length) return;
+      blocks.push({ kind: "p", text: prose.join("\n") });
+      prose = [];
+    };
+    const flushItems = () => {
+      if (!items?.length) return;
+      blocks.push({ kind: "ul", items });
+      items = null;
+    };
+    lines.forEach((line, index) => {
+      const besideLabel = Boolean(labels[index - 1] || labels[index + 1]);
+      const item = marked[index] ?? (labels[index] && besideLabel ? labels[index] : null);
+      if (item) {
+        flushProse();
+        items = items ?? [];
+        items.push(item);
+      } else {
+        flushItems();
+        prose.push(line);
+      }
+    });
+    flushProse();
+    flushItems();
+  }
+  return blocks;
+}
+
 export function ReadingParagraphs({
   text,
   quote = false,
@@ -129,14 +176,22 @@ export function ReadingParagraphs({
   quote?: boolean;
   className?: string;
 }) {
-  const paragraphs = plainParagraphs(text);
+  const blocks = readingBlocks(text);
   return (
     <div className={`reading-prose ${quote ? "is-quote" : ""} ${className}`}>
-      {paragraphs.map((paragraph, index) => (
-        <p key={index} className="whitespace-pre-line">
-          {paragraph}
-        </p>
-      ))}
+      {blocks.map((block, index) =>
+        block.kind === "ul" ? (
+          <ul key={index} className="reading-list">
+            {block.items.map((item, itemIndex) => (
+              <li key={itemIndex}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={index} className="whitespace-pre-line">
+            {block.text}
+          </p>
+        ),
+      )}
     </div>
   );
 }

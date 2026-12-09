@@ -1,5 +1,4 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/features/content/ContactForm";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -8,20 +7,15 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { apiGet } from "@/lib/api/client";
 import { type SiteSettings } from "@/lib/api/types";
 import { telHref } from "@/lib/format";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "contact" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/contact",
-  });
+  return translatedPageMetadata(locale, "contact", "/contact");
 }
 
 export default async function ContactPage({

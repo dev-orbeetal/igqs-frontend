@@ -95,7 +95,7 @@ export function HeroSlides({ images }: { images: string[] }) {
         );
       })}
       {(images.length > 1 || !reduced) && (
-        <div className="pointer-events-auto absolute right-[5.25rem] bottom-4 z-10 flex items-center gap-1 sm:right-24 sm:bottom-6 sm:gap-2">
+        <div className="pointer-events-auto absolute inset-x-2 bottom-3 z-10 flex max-w-full items-center justify-center gap-0.5 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:justify-end sm:gap-2">
           {images.length > 1 && (
             <>
               <button type="button" className={controlClass} onClick={() => step(-1)} aria-label={t("previousPhoto")}>
@@ -107,7 +107,7 @@ export function HeroSlides({ images }: { images: string[] }) {
                   type="button"
                   aria-label={t("photoNumber", { number: imageIndex + 1 })}
                   aria-current={imageIndex === index ? "true" : undefined}
-                  className="inline-flex size-11 items-center justify-center rounded-full"
+                  className="inline-flex h-11 w-8 items-center justify-center rounded-full sm:size-11"
                   onClick={() => go(imageIndex)}
                 >
                   <span

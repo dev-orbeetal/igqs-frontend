@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
-import { notFound } from "next/navigation";
+import { CoverImage } from "@/components/content/CoverImage";
 import { FormattedText } from "@/components/content/FormattedText";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageIntro } from "@/components/seo/PageIntro";
 import { Link } from "@/i18n/navigation";
-import { apiGet } from "@/lib/api/client";
+import { apiGet, requireRecord } from "@/lib/api/client";
 import { type NewsItem } from "@/lib/api/types";
 import { formatDate, newsCategoryKey } from "@/lib/format";
 import { articleJsonLd, NOINDEX, publicPageMetadata } from "@/lib/seo";
@@ -37,14 +36,12 @@ export default async function NewsDetailPage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const post = await apiGet<NewsItem>(`/api/news/${slug}/`, locale);
-  // Only 404 when the list endpoint confirms the API is reachable; otherwise
-  // a transient failure would be shown to the reader as "post not found".
-  if (!post) {
-    const list = await apiGet<NewsItem[]>("/api/news/", locale);
-    if (list) notFound();
-    throw new Error(`News API unavailable while loading "${slug}"`);
-  }
+  const post = await requireRecord(
+    await apiGet<NewsItem>(`/api/news/${slug}/`, locale),
+    "/api/news/",
+    locale,
+    `News API unavailable while loading "${slug}"`,
+  );
   const t = await getTranslations("news");
   const nav = await getTranslations("nav");
 
@@ -68,18 +65,14 @@ export default async function NewsDetailPage({
           image: post.image,
         })}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <article className="section-shell py-16">
         <FadeIn>
           <Link href="/news" className="link-gold inline-block">
             ← {t("title")}
           </Link>
-          {post.image && (
-            <div className="img-frame mt-6 mb-8 h-80 rounded-3xl">
-              <Image src={post.image} alt={post.title} fill sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
-            </div>
-          )}
+          {post.image ? <CoverImage src={post.image} alt={post.title} /> : null}
           <p className="mt-6 text-sm text-igqs-forest dark:text-igqs-gold">{formatDate(post.published_at, locale)}</p>
-          <FormattedText text={post.description} className="mt-6 max-w-prose whitespace-pre-line text-lg leading-relaxed" />
+          <FormattedText text={post.description} className="mt-6 w-full whitespace-pre-line text-lg leading-relaxed" />
         </FadeIn>
       </article>
     </div>

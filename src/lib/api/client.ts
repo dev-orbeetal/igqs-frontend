@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { compressFormImages } from "@/lib/compress-image";
 
 const SITE_HOSTS = new Set(["igqsbd.com", "www.igqsbd.com", "admin.igqsbd.com"]);
@@ -57,6 +58,17 @@ export async function apiGet<T>(path: string, locale: string): Promise<T | null>
   } catch {
     return null;
   }
+}
+
+/**
+ * A null record is either missing or an API failure. Probe the list endpoint:
+ * a successful list means the record is gone; a failed list is an outage.
+ */
+export async function requireRecord<T>(record: T | null, probePath: string, locale: string, label: string) {
+  if (record) return record;
+  const probe = await apiGet<unknown>(probePath, locale);
+  if (probe) notFound();
+  throw new Error(label);
 }
 
 export async function apiPost(path: string, body: FormData | object, token?: string) {

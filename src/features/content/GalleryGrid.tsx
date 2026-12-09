@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { EmptyState } from "@/components/ui/EmptyState";
 import type { GalleryAlbum } from "@/lib/api/types";
 
 const CATEGORIES = [
@@ -102,9 +103,7 @@ export function GalleryGrid({ albums }: { albums: GalleryAlbum[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-igqs-gold/40 px-5 py-10 text-center text-igqs-muted">
-          {t("empty")}
-        </p>
+        <EmptyState>{t("empty")}</EmptyState>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((album, index) => {

@@ -22,9 +22,7 @@ import {
   Heading1,
   Heading2,
   Heading3,
-  Image as ImageIcon,
   Italic,
-  Link as LinkIcon,
   List,
   ListOrdered,
   Underline,
@@ -159,38 +157,6 @@ function Toolbar({ editor }: { editor: Editor }) {
         </ToolButton>
         <ToolButton editor={editor} label="Align right" active={editor.isActive({ textAlign: "right" })} onClick={(item) => item.chain().focus().setTextAlign("right").run()}>
           <AlignRight className={icon} aria-hidden />
-        </ToolButton>
-      </div>
-      <ToolbarDivider />
-      <div className="flex shrink-0 items-center">
-        <ToolButton
-          editor={editor}
-          label="Link"
-          active={editor.isActive("link")}
-          onClick={(item) => {
-            const previous = item.getAttributes("link").href as string | undefined;
-            const href = window.prompt("Link address", previous || "https://");
-            if (href === null) return;
-            if (!href.trim()) {
-              item.chain().focus().unsetLink().run();
-              return;
-            }
-            item.chain().focus().extendMarkRange("link").setLink({ href: href.trim() }).run();
-          }}
-        >
-          <LinkIcon className={icon} aria-hidden />
-        </ToolButton>
-        <ToolButton
-          editor={editor}
-          label="Image"
-          onClick={(item) => {
-            const src = window.prompt("Image address", "https://");
-            if (!src?.trim()) return;
-            const alt = window.prompt("Caption", "") || "";
-            item.chain().focus().setImage({ src: src.trim(), alt }).run();
-          }}
-        >
-          <ImageIcon className={icon} aria-hidden />
         </ToolButton>
       </div>
     </div>

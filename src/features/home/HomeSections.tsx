@@ -2,6 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Compass, Eye } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { LocaleCopy, hasLocaleCopy } from "@/components/content/LocaleCopy";
+import { PersonIdentity } from "@/components/content/PersonIdentity";
+import { TrilingualText, type LocaleText } from "@/components/content/TrilingualText";
 import { AdmissionNotes, DetailsText, Disclosure, HOME_PROSE } from "@/features/home/DetailsText";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { ArchCorner } from "@/components/ui/Ornaments";
@@ -34,20 +37,22 @@ export function HomeBand({
   );
 }
 
-export function Prose({ children }: { children: string }) {
-  return <DetailsText text={children} className={HOME_PROSE} />;
+export function Prose({ children, texts }: { children?: string; texts?: LocaleText }) {
+  return <LocaleCopy text={children ?? ""} texts={texts} className={HOME_PROSE} />;
 }
 
 export function SplitCopy({
   id,
   title,
   body,
+  texts,
   image,
   imageAlt,
 }: {
   id: string;
   title: string;
   body: string;
+  texts?: LocaleText;
   image?: string;
   imageAlt: string;
 }) {
@@ -57,7 +62,7 @@ export function SplitCopy({
         <div>
           <SectionHeading title={title} />
           <FadeIn variant="left">
-            <DetailsText text={body} className={HOME_PROSE} />
+            <LocaleCopy text={body} texts={texts} className={HOME_PROSE} />
           </FadeIn>
         </div>
         {image ? (
@@ -83,44 +88,9 @@ type Speaker = {
   name?: string;
   title?: string;
   message?: string;
+  texts?: LocaleText;
   photo?: string;
 };
-
-export function PersonIdentity({
-  photo,
-  photoAlt,
-  name,
-  designation,
-  kicker,
-}: {
-  photo?: string;
-  photoAlt: string;
-  name?: string;
-  designation?: string;
-  kicker?: string;
-}) {
-  if (!photo && !name && !designation && !kicker) return null;
-  return (
-    <div className="flex items-start gap-3.5">
-      {photo ? (
-        <div className="relative h-28 w-[4.75rem] shrink-0 overflow-hidden rounded-xl sm:h-36 sm:w-24">
-          <Image src={photo} alt={photoAlt} fill sizes="96px" className="object-cover object-top" />
-        </div>
-      ) : null}
-      <div className="min-w-0 flex-1 pt-0.5">
-        {kicker ? <p className="eyebrow">{kicker}</p> : null}
-        {name ? (
-          <p className={`font-display text-xl leading-tight text-igqs-green dark:text-igqs-gold-soft ${kicker ? "mt-1.5" : ""}`}>
-            {name}
-          </p>
-        ) : null}
-        {designation ? (
-          <p className="mt-1 whitespace-pre-line text-sm leading-snug text-igqs-muted">{designation}</p>
-        ) : null}
-      </div>
-    </div>
-  );
-}
 
 export function LeaderMessages({
   id,
@@ -138,7 +108,7 @@ export function LeaderMessages({
     <section id={id} className="section-cream section-pad scroll-mt-28">
       <div className="section-shell">
         <SectionHeading title={heading} align="center" />
-        <div className={`mx-auto grid max-w-5xl gap-6 ${shown.length > 1 ? "lg:grid-cols-2" : ""}`}>
+        <div className="flex w-full flex-col gap-6">
           {shown.map((person) => (
             <FadeIn key={person.label}>
               <article className="surface-card overflow-hidden border-t-4 border-t-igqs-gold bg-white p-5 sm:p-6 dark:bg-[#12352b]">
@@ -149,7 +119,13 @@ export function LeaderMessages({
                   designation={person.title}
                   kicker={person.label}
                 />
-                {person.message ? (
+                {hasLocaleCopy(person.texts) ? (
+                  <TrilingualText
+                    texts={person.texts!}
+                    quote
+                    className="principal-quote mt-4 text-base leading-relaxed text-igqs-green dark:text-igqs-gold-soft"
+                  />
+                ) : person.message ? (
                   <DetailsText
                     text={person.message}
                     toggle="more"
@@ -170,19 +146,23 @@ export function LeaderMessages({
 export function VisionMission({
   visionTitle,
   vision,
+  visionTexts,
   missionTitle,
   mission,
+  missionTexts,
 }: {
   visionTitle: string;
   vision: string;
+  visionTexts?: LocaleText;
   missionTitle: string;
   mission: string;
+  missionTexts?: LocaleText;
 }) {
   return (
     <section className="section-cream section-pad scroll-mt-28">
       <div className="section-shell">
         <div className="paired-frame overflow-hidden rounded-[2rem] border border-igqs-gold/30 bg-white shadow-[0_24px_60px_-36px_rgba(15,61,46,0.55)]">
-          <div className={`grid ${vision && mission ? "lg:grid-cols-2" : ""}`}>
+          <div className="flex flex-col">
             {vision ? (
               <FadeIn id="vision" className="vision-panel relative bg-igqs-forest px-7 py-10 text-igqs-cream sm:px-10 sm:py-14">
                 <ArchCorner id="vision-arch" side="right" fit="corner" className="opacity-70" />
@@ -193,9 +173,10 @@ export function VisionMission({
                   <p className="mt-6 text-xs font-semibold tracking-[0.28em] text-igqs-gold uppercase">01</p>
                   <h2 className="heading-strong mt-2 text-[2rem] leading-tight text-white md:text-[2.6rem]">{visionTitle}</h2>
                   <span className="mt-4 block h-px w-16 bg-igqs-gold" aria-hidden />
-                  <DetailsText
+                  <LocaleCopy
                     text={vision}
-                    className="mt-5 max-w-prose whitespace-pre-line text-base leading-relaxed text-igqs-cream/90"
+                    texts={visionTexts}
+                    className="mt-5 w-full text-base leading-relaxed text-igqs-cream/90"
                   />
                 </div>
               </FadeIn>
@@ -211,7 +192,11 @@ export function VisionMission({
                     {missionTitle}
                   </h2>
                   <span className="mt-4 block h-px w-16 bg-igqs-gold" aria-hidden />
-                  <DetailsText text={mission} className="mt-5 max-w-prose whitespace-pre-line text-base leading-relaxed text-igqs-ink/90 dark:text-igqs-sand/90" />
+                  <LocaleCopy
+                    text={mission}
+                    texts={missionTexts}
+                    className="mt-5 w-full text-base leading-relaxed text-igqs-ink/90 dark:text-igqs-sand/90"
+                  />
                 </div>
               </FadeIn>
             ) : null}
@@ -267,7 +252,7 @@ export function ProcedureList({
 }) {
   return (
     <div>
-      <ol className="max-w-3xl space-y-3">
+      <ol className="w-full space-y-3">
         {steps.map((step, index) => (
           <li
             key={step}
@@ -277,7 +262,7 @@ export function ProcedureList({
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-igqs-gold text-sm text-igqs-ink">
               {index + 1}
             </span>
-            <span>{step}</span>
+            <span dir="auto">{step}</span>
           </li>
         ))}
       </ol>
@@ -474,7 +459,7 @@ export async function AdmissionGuide({
         <div className="grid gap-6 lg:grid-cols-2">
           <article className="surface-card bg-white p-5 sm:p-6 dark:bg-[#12352b]">
             <h3 className="heading-strong text-2xl text-igqs-green dark:text-igqs-gold-soft">{t("admissionTest")}</h3>
-            <p className="mt-1 text-sm text-igqs-muted">Admission Test</p>
+            <p className="mt-2 text-sm leading-relaxed text-igqs-muted">{t("admissionSubjects")}</p>
             <ul className="mt-4 space-y-3">
               {(["admissionTest1", "admissionTest2", "admissionTest3"] as const).map((key) => (
                 <li key={key} className="flex gap-2.5 text-sm leading-relaxed">

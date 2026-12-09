@@ -3,7 +3,11 @@ import type { CmsField } from "@/lib/cms/types";
 /** Every key a field writes to, so a form can tell dirty from pristine and
  *  match a server field error back to the control that caused it. */
 export function fieldKeys(field: CmsField): string[] {
-  if (field.type === "pair") return [`${field.name}_en`, `${field.name}_bn`];
+  if (field.type === "pair") {
+    const keys = [`${field.name}_en`, `${field.name}_bn`];
+    if (field.arabic) keys.push(`${field.name}_ar`);
+    return keys;
+  }
   if (field.type === "image" || field.type === "file") {
     return [field.name, field.fileName, `clear_${field.fileName}`];
   }

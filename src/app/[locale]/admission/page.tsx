@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/seo/PageIntro";
 import { AdmissionGuide } from "@/features/home/HomeSections";
@@ -6,20 +5,15 @@ import { buildHomeContent } from "@/features/home/content";
 import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api/client";
 import { type AdmissionInfo, type HomePayload, type SiteSettings } from "@/lib/api/types";
-import { publicPageMetadata } from "@/lib/seo";
+import { translatedPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "admission" });
-  return publicPageMetadata({
-    title: t("title"),
-    description: t("metaDescription"),
-    path: "/admission",
-  });
+  return translatedPageMetadata(locale, "admission", "/admission");
 }
 
 export default async function AdmissionPage({
