@@ -8,12 +8,23 @@ import {
   homePracticalFields,
   homeSectionFields,
   homeStoryFields,
+  pageBlockFields,
   testimonialFields,
   whyFields,
 } from "@/lib/cms/fields";
+import type { CmsField } from "@/lib/cms/types";
 import { SectionNav } from "./CmsFields";
 import { Card } from "./CmsChrome";
+import { SectionImageField } from "./SectionImageField";
 import { type HomePanel } from "./panels";
+
+function translateChoices(fields: CmsField[], t: (key: string) => string) {
+  return fields.map((field) =>
+    field.type === "select"
+      ? { ...field, options: field.options.map((option) => ({ value: option.value, label: t(option.label) })) }
+      : field,
+  );
+}
 import { CollectionBlock } from "./CollectionBlock";
 import { HeroSlideEditor } from "./HeroSlideEditor";
 import { useMeta } from "./hooks";
@@ -33,6 +44,7 @@ export function HomeEditor({ panel }: { panel?: HomePanel }) {
     { id: "highlights", label: t("highlights"), href: "/content/home/highlights" },
     { id: "why", label: t("whyChoose"), href: "/content/home/why" },
     { id: "practical", label: t("sectionPractical"), href: "/content/home/practical" },
+    { id: "cards", label: t("blockCards"), href: "/content/home/cards" },
     { id: "testimonials", label: t("testimonials"), href: "/content/home/testimonials" },
     { id: "page", label: t("extraSections"), href: "/content/home/page" },
   ];
@@ -60,15 +72,50 @@ export function HomeEditor({ panel }: { panel?: HomePanel }) {
         {current === "story" && (
           <Card id="story" title={t("sectionStory")}>
             <SingletonBlock path="/api/staff/home/" fields={homeStoryFields} />
+            <div className="mt-6 grid gap-4">
+              <SectionImageField page="home" sectionKey="goals" label={t("sectionGoals")} />
+              <SectionImageField page="home" sectionKey="beacon" label={t("sectionBeacon")} />
+              <SectionImageField page="home" sectionKey="dreams" label={t("sectionDreams")} />
+              <SectionImageField page="home" sectionKey="conferences" label={t("blockConferences")} />
+              <SectionImageField page="home" sectionKey="academic-year" label={t("blockCalendar")} />
+            </div>
           </Card>
         )}
         {current === "practical" && (
           <Card id="practical" title={t("sectionPractical")}>
             <SingletonBlock path="/api/staff/home/" fields={homePracticalFields} />
+            <div className="mt-6 grid gap-4">
+              <SectionImageField page="home" sectionKey="portal" label={t("sectionPortal")} />
+              <SectionImageField page="home" sectionKey="fee-pay" label={t("sectionFeePay")} />
+              <SectionImageField page="home" sectionKey="uniform" label={t("sectionUniform")} />
+            </div>
+          </Card>
+        )}
+        {current === "cards" && (
+          <Card id="cards" title={t("blockCards")}>
+            <p className="mb-5 text-sm leading-relaxed text-igqs-muted">{t("blockCardsHint")}</p>
+            <div className="mb-6 grid gap-4">
+              <SectionImageField page="home" sectionKey="features" label={t("blockHeroFeature")} />
+              <SectionImageField page="home" sectionKey="gain" label={t("blockGain")} />
+              <SectionImageField page="home" sectionKey="holistic" label={t("blockHolistic")} />
+              <SectionImageField page="home" sectionKey="benefits" label={t("blockBenefit")} />
+              <SectionImageField page="home" sectionKey="admission-rules" label={t("blockAdmissionTest")} />
+              <SectionImageField page="home" sectionKey="tuition" label={t("blockTuition")} />
+              <SectionImageField page="home" sectionKey="student-features" label={t("blockSoftware")} />
+            </div>
+            <CollectionBlock
+              path="/api/staff/blocks/"
+              fields={translateChoices(pageBlockFields, t)}
+              titleField="title_en"
+              defaults={{ page: "home", section: "gain", order: 0 }}
+            />
           </Card>
         )}
         {current === "highlights" && (
           <Card id="highlights" title={t("highlights")}>
+            <div className="mb-6">
+              <SectionImageField page="home" sectionKey="highlights" label={t("highlights")} />
+            </div>
             <CollectionBlock
               path="/api/staff/highlights/"
               fields={highlightFields(meta?.stat_icons ?? [])}
@@ -95,6 +142,11 @@ export function HomeEditor({ panel }: { panel?: HomePanel }) {
         )}
         {current === "why" && (
           <Card id="why-choose" title={t("whyChoose")}>
+            <div className="mb-6 grid gap-4">
+              <SectionImageField page="home" sectionKey="why" label={t("whyChoose")} />
+              <SectionImageField page="home" sectionKey="vision" label={t("fVision")} />
+              <SectionImageField page="home" sectionKey="mission" label={t("fMission")} />
+            </div>
             <CollectionBlock
               path="/api/staff/why-choose/"
               fields={whyFields(meta?.why_icons ?? [])}
@@ -105,6 +157,9 @@ export function HomeEditor({ panel }: { panel?: HomePanel }) {
         )}
         {current === "testimonials" && (
           <Card id="testimonials" title={t("testimonials")}>
+            <div className="mb-6">
+              <SectionImageField page="home" sectionKey="testimonials" label={t("testimonials")} />
+            </div>
             <CollectionBlock
               path="/api/staff/testimonials/"
               fields={testimonialFields(roles)}

@@ -4,11 +4,9 @@ import { useTranslations } from "next-intl";
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { isRichHtml, ReadingParagraphs, sanitizeRichHtml } from "@/components/content/FormattedText";
 import { groupAdmission } from "@/lib/prose";
+import { HOME_PROSE } from "@/features/home/prose";
 
 const DESCRIPTION_LINES = 3;
-
-export const HOME_PROSE =
-  "w-full whitespace-pre-line text-sm leading-relaxed text-igqs-ink/90 dark:text-igqs-sand/90";
 
 function DetailsSummary({ kind = "details" }: { kind?: "details" | "more" }) {
   const t = useTranslations("common");

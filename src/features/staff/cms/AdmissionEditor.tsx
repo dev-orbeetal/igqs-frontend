@@ -7,6 +7,7 @@ import { Card } from "./CmsChrome";
 import { type AdmissionPanel } from "./panels";
 import { CollectionBlock } from "./CollectionBlock";
 import { PaymentMethodsEditor } from "./PaymentMethodsEditor";
+import { SectionImageField } from "./SectionImageField";
 import { SingletonBlock } from "./SingletonBlock";
 
 export function AdmissionEditor({ panel }: { panel?: AdmissionPanel }) {
@@ -23,6 +24,9 @@ export function AdmissionEditor({ panel }: { panel?: AdmissionPanel }) {
       <div className="space-y-6">
         {current === "info" && (
           <Card id="admission-info" title={t("admissionInfo")}>
+            <div className="mb-6">
+              <SectionImageField page="admission" sectionKey="admission" label={t("admission")} />
+            </div>
             <SingletonBlock path="/api/staff/site/" fields={admissionInfoFields} />
           </Card>
         )}

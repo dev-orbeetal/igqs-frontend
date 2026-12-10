@@ -9,6 +9,7 @@ import {
 } from "@/features/staff/cms";
 import { AboutEditor } from "@/features/staff/cms/AboutEditor";
 import { AdmissionEditor } from "@/features/staff/cms/AdmissionEditor";
+import { ContactEditor } from "@/features/staff/cms/ContactEditor";
 import { HomeEditor } from "@/features/staff/cms/HomeEditor";
 import { ABOUT_PANELS, ADMISSION_PANELS, HOME_PANELS, isPanel } from "@/features/staff/cms/panels";
 
@@ -38,6 +39,9 @@ export default async function StaffContentItemPage({
   }
   if (section === "admission" && isPanel(id, ADMISSION_PANELS)) {
     return <AdmissionEditor panel={id} />;
+  }
+  if (section === "contact" && id === "messages") {
+    return <ContactEditor panel="messages" />;
   }
 
   const Editor = records[section as keyof typeof records];

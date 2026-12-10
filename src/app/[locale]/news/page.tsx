@@ -6,6 +6,7 @@ import { FilterChips } from "@/components/ui/FilterChips";
 import { apiGet } from "@/lib/api/client";
 import type { NewsItem } from "@/lib/api/types";
 import { translatedPageMetadata } from "@/lib/seo";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 
 export async function generateMetadata({
   params,
@@ -41,6 +42,7 @@ export default async function NewsPage({
           { name: t("title"), path: "/news" },
         ]}
       />
+      <SectionBanner page="news" sectionKey="news" alt={t("title")} />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <FilterChips
           param="category"

@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { newsFields } from "@/lib/cms/fields";
 import { ItemEditor, ItemTable } from "./CollectionBlock";
+import { SectionImageField } from "./SectionImageField";
 import { useMeta } from "./hooks";
 
 export function NewsManager({ id }: { id?: string }) {
@@ -11,6 +12,9 @@ export function NewsManager({ id }: { id?: string }) {
   const fields = newsFields(meta?.news_categories ?? []);
   if (!id) {
     return (
+      <div className="space-y-6">
+        <SectionImageField page="news" sectionKey="news" label={t("news")} />
+        <SectionImageField page="news" sectionKey="notices" label={t("notice")} />
       <ItemTable
         path="/api/staff/news/"
         hrefBase="/content/news"
@@ -22,6 +26,7 @@ export function NewsManager({ id }: { id?: string }) {
         }
         extra={(row) => `${row.category}${row.is_important ? ` · ${t("notice")}` : ""}`}
       />
+      </div>
     );
   }
   return (

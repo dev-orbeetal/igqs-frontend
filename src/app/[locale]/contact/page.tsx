@@ -8,6 +8,7 @@ import { apiGet } from "@/lib/api/client";
 import { type SiteSettings } from "@/lib/api/types";
 import { telHref } from "@/lib/format";
 import { translatedPageMetadata } from "@/lib/seo";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 
 export async function generateMetadata({
   params,
@@ -39,6 +40,7 @@ export default async function ContactPage({
           { name: t("title"), path: "/contact" },
         ]}
       />
+      <SectionBanner page="contact" sectionKey="contact" alt={t("title")} />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <div className="space-y-6">
           <FadeIn>

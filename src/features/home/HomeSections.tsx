@@ -5,8 +5,10 @@ import type { ReactNode } from "react";
 import { LocaleCopy, hasLocaleCopy } from "@/components/content/LocaleCopy";
 import { PersonIdentity } from "@/components/content/PersonIdentity";
 import { TrilingualText, type LocaleText } from "@/components/content/TrilingualText";
-import { AdmissionNotes, DetailsText, Disclosure, HOME_PROSE } from "@/features/home/DetailsText";
+import { AdmissionNotes, DetailsText, Disclosure } from "@/features/home/DetailsText";
+import { HOME_PROSE } from "@/features/home/prose";
 import { FadeIn } from "@/components/motion/FadeIn";
+import { SectionPhoto } from "@/features/home/SectionPhoto";
 import { ArchCorner } from "@/components/ui/Ornaments";
 import { SectionHeading } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
@@ -18,12 +20,14 @@ export function HomeBand({
   title,
   tone = "cream",
   align = "left",
+  image,
   children,
 }: {
   id: string;
   title: string;
   tone?: "cream" | "white";
   align?: "left" | "center";
+  image?: string;
   children: ReactNode;
 }) {
   const surface = tone === "white" ? "section-white" : "section-cream";
@@ -31,6 +35,7 @@ export function HomeBand({
     <section id={id} className={`${surface} section-pad scroll-mt-28`}>
       <div className="section-shell">
         <SectionHeading title={title} align={align} />
+        <SectionPhoto src={image} alt={title} />
         <FadeIn delay={0.05}>{children}</FadeIn>
       </div>
     </section>
@@ -150,6 +155,8 @@ export function VisionMission({
   missionTitle,
   mission,
   missionTexts,
+  visionImage,
+  missionImage,
 }: {
   visionTitle: string;
   vision: string;
@@ -157,6 +164,8 @@ export function VisionMission({
   missionTitle: string;
   mission: string;
   missionTexts?: LocaleText;
+  visionImage?: string;
+  missionImage?: string;
 }) {
   return (
     <section className="section-cream section-pad scroll-mt-28">
@@ -172,6 +181,7 @@ export function VisionMission({
                   </span>
                   <p className="mt-6 text-xs font-semibold tracking-[0.28em] text-igqs-gold uppercase">01</p>
                   <h2 className="heading-strong mt-2 text-[2rem] leading-tight text-white md:text-[2.6rem]">{visionTitle}</h2>
+                  <SectionPhoto src={visionImage} alt={visionTitle} />
                   <span className="mt-4 block h-px w-16 bg-igqs-gold" aria-hidden />
                   <LocaleCopy
                     text={vision}
@@ -191,6 +201,7 @@ export function VisionMission({
                   <h2 className="heading-strong mt-2 text-[2rem] leading-tight text-igqs-forest md:text-[2.6rem] dark:text-igqs-gold-soft">
                     {missionTitle}
                   </h2>
+                  <SectionPhoto src={missionImage} alt={missionTitle} />
                   <span className="mt-4 block h-px w-16 bg-igqs-gold" aria-hidden />
                   <LocaleCopy
                     text={mission}

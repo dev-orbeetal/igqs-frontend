@@ -7,6 +7,7 @@ import { SectionNav } from "./CmsFields";
 import { Card } from "./CmsChrome";
 import { type AboutPanel } from "./panels";
 import { CollectionBlock } from "./CollectionBlock";
+import { SectionImageField } from "./SectionImageField";
 import { SingletonBlock } from "./SingletonBlock";
 
 const PANEL_PAGES: { id: AboutPanel; label: string; panels: string[]; fallback: string }[] = [
@@ -38,6 +39,13 @@ export function AboutEditor({ panel }: { panel?: AboutPanel }) {
         {current === "about" && (
           <Card id="about" title={t("about")}>
             <SingletonBlock path="/api/staff/about/" fields={aboutFields} />
+            <div className="mt-6 grid gap-4">
+              <SectionImageField page="about" sectionKey="introduction" label={t("fIntroduction")} />
+              <SectionImageField page="about" sectionKey="history" label={t("fHistory")} />
+              <SectionImageField page="about" sectionKey="vision" label={t("fVision")} />
+              <SectionImageField page="about" sectionKey="mission" label={t("fMission")} />
+              <SectionImageField page="about" sectionKey="quranic" label={t("fQuranicApproach")} />
+            </div>
           </Card>
         )}
         {people && (
@@ -53,6 +61,9 @@ export function AboutEditor({ panel }: { panel?: AboutPanel }) {
         )}
         {current === "facilities" && (
           <Card id="facilities" title={t("facilities")}>
+            <div className="mb-6">
+              <SectionImageField page="home" sectionKey="facilities" label={t("facilities")} />
+            </div>
             <CollectionBlock
               path="/api/staff/facilities/"
               fields={facilityFields}

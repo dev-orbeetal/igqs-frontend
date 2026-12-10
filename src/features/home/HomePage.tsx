@@ -23,7 +23,9 @@ import { Link } from "@/i18n/navigation";
 import type { AboutPayload, HomePayload, SiteSettings } from "@/lib/api/types";
 import { formatDate, newsCategoryKey } from "@/lib/format";
 import { buildHomeContent } from "@/features/home/content";
-import { CulturalSection } from "@/features/home/CulturalSection";
+import { DreamSections } from "@/features/home/DreamSections";
+import { FormaSections } from "@/features/home/FormaSections";
+import { SectionPhoto } from "@/features/home/SectionPhoto";
 
 const ICONS: Record<string, typeof BookOpen> = {
   "book-open": BookOpen,
@@ -107,12 +109,6 @@ export async function HomePage({
     beaconTexts,
     dreams,
     dreamsTexts,
-    gain,
-    gainTexts,
-    holistic,
-    holisticTexts,
-    tuition,
-    tuitionTexts,
     uniform,
     uniformTexts,
     portal,
@@ -126,6 +122,8 @@ export async function HomePage({
     facilities,
     messageHeading,
   } = view;
+  const images = home?.section_images ?? {};
+  const blocks = home?.blocks ?? {};
 
   return (
     <div>
@@ -146,11 +144,13 @@ export async function HomePage({
           fallbackTitle={t("home.heroFallbackTitle")}
           scrollTarget={goals ? "goals" : undefined}
           scrollLabel={t("home.scrollToContent")}
+          introduction={aboutPage?.about.introduction}
+          introductionTexts={aboutPage?.about.introduction_texts}
         />
         </div>
       </section>
 
-      <HeroFeatures />
+      <HeroFeatures features={blocks["hero-feature"]} image={images.features} />
 
       {sections.map((section, index) => (
         <HomeBand
@@ -158,13 +158,14 @@ export async function HomePage({
           id={`section-${section.id}`}
           title={section.title}
           tone={index % 2 === 0 ? "cream" : "white"}
+          image={section.image}
         >
           <Prose>{section.description}</Prose>
         </HomeBand>
       ))}
 
       {sections.length === 0 && goals ? (
-        <HomeBand id="goals" title={t("home.goals")} tone="cream">
+        <HomeBand id="goals" title={t("home.goals")} tone="cream" image={images.goals}>
           <Prose texts={goalsTexts}>{goals}</Prose>
         </HomeBand>
       ) : null}
@@ -175,7 +176,7 @@ export async function HomePage({
           title={t("home.beacon")}
           body={beacon}
           texts={beaconTexts}
-          image="/home/beacon.jpg"
+          image={images.beacon || "/home/beacon.jpg"}
           imageAlt={t("home.beacon")}
         />
       ) : null}
@@ -203,7 +204,7 @@ export async function HomePage({
         ]}
       />
 
-      <Highlights items={highlights} label={t("home.glance")} title={t("home.glance")} />
+      <Highlights items={highlights} label={t("home.glance")} title={t("home.glance")} image={images.highlights} />
 
       {vision || mission ? (
         <VisionMission
@@ -213,6 +214,8 @@ export async function HomePage({
           missionTitle={t("home.mission")}
           mission={mission}
           missionTexts={missionTexts}
+          visionImage={images.vision}
+          missionImage={images.mission}
         />
       ) : null}
 
@@ -224,6 +227,7 @@ export async function HomePage({
           <FadeIn>
             <SectionHeading title={t("home.why")} tone="onDark" align="center" />
           </FadeIn>
+          <SectionPhoto src={images.why} alt={t("home.why")} />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {whyChoose.slice(0, 4).map((item, index) => (
               <FadeIn key={item.id} delay={index * 0.08}>
@@ -250,6 +254,12 @@ export async function HomePage({
       </section>
       )}
 
+      {sections.length === 0 && dreams ? (
+        <DreamSections texts={dreamsTexts} images={images} calendar={blocks.calendar?.[0]} />
+      ) : null}
+
+      {sections.length === 0 ? <FormaSections blocks={blocks} images={images} /> : null}
+
       <section className="section-cream border-y border-igqs-gold/25">
         <div className="section-shell py-8 sm:py-10">
           <Link
@@ -273,52 +283,26 @@ export async function HomePage({
       </section>
 
       {sections.length === 0 && portal ? (
-        <HomeBand id="portal" title={t("home.portal")} tone="white">
+        <HomeBand id="portal" title={t("home.portal")} tone="white" image={images.portal}>
           <Prose texts={portalTexts}>{portal}</Prose>
         </HomeBand>
       ) : null}
 
       {sections.length === 0 && feePay ? (
-        <HomeBand id="fee-pay" title={t("home.onlinePay")} tone="cream">
+        <HomeBand id="fee-pay" title={t("home.onlinePay")} tone="cream" image={images["fee-pay"]}>
           <Prose texts={feePayTexts}>{feePay}</Prose>
         </HomeBand>
       ) : null}
 
-      {sections.length === 0 && tuition ? (
-        <HomeBand id="tuition" title={t("home.tuition")} tone="white">
-          <Prose texts={tuitionTexts}>{tuition}</Prose>
-        </HomeBand>
-      ) : null}
-
       {sections.length === 0 && uniform ? (
-        <HomeBand id="uniform" title={t("home.uniform")} tone="white">
+        <HomeBand id="uniform" title={t("home.uniform")} tone="white" image={images.uniform}>
           <Prose texts={uniformTexts}>{uniform}</Prose>
         </HomeBand>
       ) : null}
 
       {facilities.length > 0 ? (
-        <HomeBand id="facilities" title={t("home.facilities")} tone="white">
+        <HomeBand id="facilities" title={t("home.facilities")} tone="white" image={images.facilities}>
           <FacilityGrid items={facilities} />
-        </HomeBand>
-      ) : null}
-
-      {sections.length === 0 && dreams ? (
-        <HomeBand id="dreams" title={t("home.dreams")} tone="cream">
-          <Prose texts={dreamsTexts}>{dreams}</Prose>
-        </HomeBand>
-      ) : null}
-
-      {sections.length === 0 && gain ? (
-        <HomeBand id="gain" title={t("home.gain")} tone="white">
-          <Prose texts={gainTexts}>{gain}</Prose>
-        </HomeBand>
-      ) : null}
-
-      <CulturalSection />
-
-      {sections.length === 0 && holistic ? (
-        <HomeBand id="benefits" title={t("home.benefits")} tone="white">
-          <Prose texts={holisticTexts}>{holistic}</Prose>
         </HomeBand>
       ) : null}
 

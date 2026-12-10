@@ -14,6 +14,7 @@ export const heroContentFields: CmsField[] = [
 export const homeSectionFields: CmsField[] = [
   { type: "pair", name: "title", label: "fTitle", required: true, arabic: true },
   { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true },
+  { type: "image", name: "image_url", fileName: "image", label: "sectionImage", hint: "sectionImageHint" },
   { type: "number", name: "order", label: "fOrder" },
 ];
 
@@ -23,16 +24,40 @@ export const homeStoryFields: CmsField[] = [
   { type: "pair", name: "beacon", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionBeacon" },
   { type: "pair", name: "welcome", label: "fWelcome", textarea: true, rich: true, arabic: true, section: "sectionBeacon", hint: "fallbackHint" },
   { type: "pair", name: "dreams", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionDreams" },
-  { type: "pair", name: "child_gain", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionGain" },
-  { type: "pair", name: "holistic", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionHolistic" },
 ];
 
 export const homePracticalFields: CmsField[] = [
-  { type: "pair", name: "admission_procedures", label: "fAdmissionProcedures", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
-  { type: "pair", name: "tuition", label: "fTuition", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
-  { type: "pair", name: "portal", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
-  { type: "pair", name: "fee_pay", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
-  { type: "pair", name: "uniform", label: "fUniform", textarea: true, rich: true, arabic: true, section: "sectionPractical" },
+  { type: "pair", name: "portal", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionPortal" },
+  { type: "pair", name: "fee_pay", label: "fDescription", textarea: true, rich: true, arabic: true, section: "sectionFeePay" },
+  { type: "pair", name: "uniform", label: "fUniform", textarea: true, rich: true, arabic: true, section: "sectionUniform" },
+];
+
+export const BLOCK_SECTIONS = [
+  { value: "hero-feature", label: "blockHeroFeature" },
+  { value: "gain-intro", label: "blockGainIntro" },
+  { value: "gain", label: "blockGain" },
+  { value: "holistic-intro", label: "blockHolisticIntro" },
+  { value: "holistic", label: "blockHolistic" },
+  { value: "benefit", label: "blockBenefit" },
+  { value: "admission-test", label: "blockAdmissionTest" },
+  { value: "admission-lead", label: "blockAdmissionLead" },
+  { value: "admission-doc", label: "blockAdmissionDoc" },
+  { value: "tuition-title", label: "blockTuitionTitle" },
+  { value: "tuition-note", label: "blockTuition" },
+  { value: "admission-subjects", label: "blockSubjects" },
+  { value: "software-title", label: "blockSoftwareTitle" },
+  { value: "student-feature", label: "blockSoftware" },
+  { value: "calendar", label: "blockCalendar" },
+];
+
+export const pageBlockFields: CmsField[] = [
+  { type: "select", name: "section", label: "blockSection", options: BLOCK_SECTIONS, required: true },
+  { type: "pair", name: "title", label: "fTitle", arabic: true },
+  { type: "pair", name: "body", label: "fDescription", textarea: true, rich: true, arabic: true },
+  { type: "image", name: "image_url", fileName: "image", label: "sectionImage", hint: "sectionImageHint" },
+  { type: "text", name: "icon", label: "fIcon", hint: "blockIconHint" },
+  { type: "number", name: "order", label: "fOrder" },
+  { type: "text", name: "slug", label: "fSlug", hint: "slugHint" },
 ];
 
 export const homePeopleFields: CmsField[] = [
@@ -154,6 +179,7 @@ export const gradeFields: CmsField[] = [
   { type: "text", name: "slug", label: "fSlug", hint: "slugHint", section: "sectionDetails" },
   { type: "pair", name: "name", label: "fName", required: true, arabic: true, section: "sectionDetails" },
   { type: "pair", name: "description", label: "fDescription", textarea: true, rich: true, required: true, arabic: true, section: "sectionDetails" },
+  { type: "image", name: "image_url", fileName: "image", label: "sectionImage", hint: "sectionImageHint", section: "sectionMedia" },
   { type: "checkbox", name: "listed_on_curriculum", label: "fListedOnCurriculum", section: "sectionPublishing" },
   { type: "number", name: "order", label: "fOrder", section: "sectionPublishing" },
   { type: "checkbox", name: "open_for_admission", label: "fOpenForAdmission", section: "sectionAdmission" },

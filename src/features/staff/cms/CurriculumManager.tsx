@@ -11,6 +11,7 @@ import { Card, Loading } from "./CmsChrome";
 import { CollectionBlock, ItemEditor, ItemTable } from "./CollectionBlock";
 import { isUnauthorized, useMeta } from "./hooks";
 import { type CurriculumPanel } from "./panels";
+import { SectionImageField } from "./SectionImageField";
 
 function GradeAdmissionToggle({
   row,
@@ -66,6 +67,8 @@ export function CurriculumManager({ id, panel }: { id?: string; panel?: Curricul
   const { meta } = useMeta();
   if (!id) {
     return (
+      <div className="space-y-6">
+        <SectionImageField page="curriculum" sectionKey="curriculum" label={t("curriculum")} />
       <ItemTable
         path="/api/staff/grades/"
         hrefBase="/content/curriculum"
@@ -81,6 +84,7 @@ export function CurriculumManager({ id, panel }: { id?: string; panel?: Curricul
           <GradeAdmissionToggle row={row} onUpdated={patchRow} />
         )}
       />
+      </div>
     );
   }
   const base = `/content/curriculum/${id}`;

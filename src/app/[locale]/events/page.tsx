@@ -9,6 +9,7 @@ import { apiGet } from "@/lib/api/client";
 import { type EventItem } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { translatedPageMetadata } from "@/lib/seo";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 
 function EventGrid({
   items,
@@ -88,6 +89,7 @@ export default async function EventsPage({
           { name: t("title"), path: "/events" },
         ]}
       />
+      <SectionBanner page="events" sectionKey="events" alt={t("title")} />
       <div>
         <section className="section-cream section-pad">
           <div className="section-shell">

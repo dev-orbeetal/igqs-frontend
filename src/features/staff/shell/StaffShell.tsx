@@ -113,14 +113,13 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
       label: t("navWebsite"),
       links: [
         { href: "/content/home", label: cms("home"), icon: Home, match: pathname.startsWith("/content/home") },
+        { href: "/content/admission", label: cms("admission"), icon: GraduationCap, match: pathname.startsWith("/content/admission") },
         { href: "/content/about", label: cms("about"), icon: Info, match: pathname.startsWith("/content/about") },
         { href: "/content/curriculum", label: cms("curriculum"), icon: BookOpen, match: pathname.startsWith("/content/curriculum") },
         { href: "/content/events", label: cms("events"), icon: CalendarDays, match: pathname.startsWith("/content/events") },
         { href: "/content/news", label: cms("news"), icon: Newspaper, match: pathname.startsWith("/content/news") },
         { href: "/content/gallery", label: cms("gallery"), icon: Images, match: pathname.startsWith("/content/gallery") },
-        { href: "/content/contact", label: cms("contact"), icon: Phone, match: pathname.startsWith("/content/contact") },
-        { href: "/content/messages", label: cms("messages"), icon: Mail, match: pathname.startsWith("/content/messages") },
-        { href: "/content/admission", label: cms("admission"), icon: GraduationCap, match: pathname.startsWith("/content/admission") },
+        { href: "/content/contact", label: cms("contact"), icon: Phone, match: pathname.startsWith("/content/contact") || pathname.startsWith("/content/messages") },
       ],
     },
     {

@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api/client";
 import { type AdmissionInfo, type HomePayload, type SiteSettings } from "@/lib/api/types";
 import { translatedPageMetadata } from "@/lib/seo";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 
 export async function generateMetadata({
   params,
@@ -49,6 +50,7 @@ export default async function AdmissionPage({
           { name: t("title"), path: "/admission" },
         ]}
       />
+      <SectionBanner page="admission" sectionKey="admission" alt={t("title")} />
       <AdmissionGuide
         announcement={guide.announcement}
         announcementIsRules={guide.announcementIsRules}

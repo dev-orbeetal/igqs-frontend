@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import {
   BookMarked,
   BookOpen,
@@ -21,6 +22,7 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/PageHero";
 import { DetailsText } from "@/features/home/DetailsText";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 import { apiGet } from "@/lib/api/client";
 import { type AboutPayload, type Grade } from "@/lib/api/types";
 import { translatedPageMetadata } from "@/lib/seo";
@@ -71,6 +73,7 @@ export default async function CurriculumPage({
           { name: t("title"), path: "/curriculum" },
         ]}
       />
+      <SectionBanner page="curriculum" sectionKey="curriculum" alt={t("title")} />
       <div>
         {teachers && teachers.length > 0 && (
           <section className="section-cream section-pad">
@@ -172,9 +175,15 @@ function GradePanel({
       className="scroll-mt-28 overflow-hidden rounded-3xl border border-igqs-gold/20 bg-white night-card"
     >
       <div className="flex items-start gap-4 border-b border-igqs-gold/15 bg-igqs-sand/40 px-6 py-6 md:px-8 dark:bg-white/5">
-        <span className="icon-well shrink-0">
-          <Icon className="size-5" strokeWidth={1.5} />
-        </span>
+        {grade.image ? (
+          <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl border border-igqs-gold/40">
+            <Image src={grade.image} alt="" fill className="object-cover" sizes="64px" />
+          </div>
+        ) : (
+          <span className="icon-well shrink-0">
+            <Icon className="size-5" strokeWidth={1.5} />
+          </span>
+        )}
         <div className="min-w-0">
           <h2 className="font-display text-3xl text-igqs-forest dark:text-igqs-gold-soft">{grade.name}</h2>
           {grade.description_texts?.ar ? (

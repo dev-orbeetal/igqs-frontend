@@ -8,6 +8,7 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SectionHeading } from "@/components/ui/PageHero";
 import { DetailsText } from "@/features/home/DetailsText";
+import { SectionPhoto } from "@/features/home/SectionPhoto";
 import { apiGet } from "@/lib/api/client";
 import { type AboutPayload } from "@/lib/api/types";
 import { translatedPageMetadata } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default async function AboutPage({
     );
   }
   const { about } = data;
+  const photos = data.section_images ?? {};
   const ofPanel = (panel: Person["panel"]) => data.leadership.filter((person) => person.panel === panel);
   const chairman = ofPanel("chairman")[0];
   const principal = ofPanel("principal")[0];
@@ -74,7 +76,7 @@ export default async function AboutPage({
           <FadeIn delay={0.1} variant="right" className="img-frame-offset mb-4 ml-4 sm:ml-5">
             <div className="img-frame aspect-[3/2] shadow-[0_18px_40px_rgb(16_35_28/0.14)]">
               <Image
-                src="/home/beacon.jpg"
+                src={photos.introduction || "/home/beacon.jpg"}
                 alt={t("introduction")}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
@@ -87,6 +89,7 @@ export default async function AboutPage({
         <div className="flex flex-col gap-6">
           <FadeIn className="rounded-3xl bg-igqs-forest p-8 text-igqs-cream">
             <h2 className="font-display text-3xl text-igqs-gold">{t("vision")}</h2>
+            <SectionPhoto src={photos.vision} alt={t("vision")} />
             <LocaleCopy
               text={about.vision}
               texts={about.vision_texts}
@@ -97,12 +100,14 @@ export default async function AboutPage({
             <h2 className="font-display text-3xl text-igqs-forest dark:text-igqs-gold-soft">
               {t("mission")}
             </h2>
+            <SectionPhoto src={photos.mission} alt={t("mission")} />
             <LocaleCopy text={about.mission} texts={about.mission_texts} className="mt-4 w-full leading-relaxed" />
           </FadeIn>
         </div>
 
         <section>
           <SectionHeading title={t("history")} />
+          <SectionPhoto src={photos.history} alt={t("history")} />
           <FadeIn>
             <LocaleCopy text={about.history} texts={about.history_texts} className={PROSE} />
           </FadeIn>
@@ -110,6 +115,7 @@ export default async function AboutPage({
 
         <section>
           <SectionHeading title={t("quranic")} />
+          <SectionPhoto src={photos.quranic} alt={t("quranic")} />
           <FadeIn>
             <LocaleCopy text={about.quranic_approach} texts={about.quranic_approach_texts} className={PROSE} />
           </FadeIn>

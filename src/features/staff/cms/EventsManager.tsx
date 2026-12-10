@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { eventFields } from "@/lib/cms/fields";
 import { formatDate } from "@/lib/format";
 import { ItemEditor, ItemTable } from "./CollectionBlock";
+import { SectionImageField } from "./SectionImageField";
 
 function defaultEventStart() {
   const date = new Date();
@@ -17,6 +18,8 @@ export function EventsManager({ id }: { id?: string }) {
   const locale = useLocale();
   if (!id) {
     return (
+      <div className="space-y-6">
+      <SectionImageField page="events" sectionKey="events" label={t("events")} />
       <ItemTable
         path="/api/staff/events/"
         hrefBase="/content/events"
@@ -34,6 +37,7 @@ export function EventsManager({ id }: { id?: string }) {
           return [when, where].filter(Boolean).join(" · ");
         }}
       />
+      </div>
     );
   }
   return (

@@ -1,6 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { TextRise } from "@/components/motion/TextRise";
+import type { LocaleText } from "@/components/content/TrilingualText";
+import { HeroIntroduction } from "@/features/home/HeroIntroduction";
 
 /**
  * Hero copy. Rendered visible on the server with a CSS entrance animation —
@@ -16,6 +18,8 @@ export function HeroIntro({
   fallbackTitle,
   scrollTarget,
   scrollLabel,
+  introduction,
+  introductionTexts,
 }: {
   kicker: string;
   title?: string;
@@ -26,6 +30,8 @@ export function HeroIntro({
   /** Element id the scroll cue jumps to; the cue is omitted without one. */
   scrollTarget?: string;
   scrollLabel?: string;
+  introduction?: string;
+  introductionTexts?: LocaleText;
 }) {
   return (
     <div className="hero-copy pointer-events-none relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-10 pb-20 sm:px-6 sm:pt-16 sm:pb-24">
@@ -45,6 +51,7 @@ export function HeroIntro({
           <p dir="auto" className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-igqs-cream/90 sm:mt-5 sm:text-lg">{subtitle}</p>
         </div>
       ) : null}
+      <HeroIntroduction text={introduction} texts={introductionTexts} />
       <div
         className="reveal-now pointer-events-auto mt-6 flex flex-wrap gap-2.5 sm:mt-8 sm:gap-3"
         data-reveal="pop"

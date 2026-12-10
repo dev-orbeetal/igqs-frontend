@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   // Vercel otherwise redirects /api/.../ to /api/... and Django rejects the
   // slashless POST, so picture uploads never arrive.
   skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      { source: "/content/messages", destination: "/content/contact/messages", permanent: false },
+      { source: "/:locale/content/messages", destination: "/:locale/content/contact/messages", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },

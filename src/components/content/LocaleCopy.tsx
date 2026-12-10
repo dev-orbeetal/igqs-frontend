@@ -17,9 +17,10 @@ export function LocaleCopy({
   className?: string;
   quote?: boolean;
 }) {
+  const classes = typeof className === "string" ? className : "";
   if (hasLocaleCopy(texts)) {
-    return <TrilingualText texts={texts} className={className} quote={quote} />;
+    return <TrilingualText texts={texts} className={classes} quote={quote} />;
   }
-  const plain = className.includes("whitespace-pre-line") ? className : `${className} whitespace-pre-line`.trim();
+  const plain = classes.includes("whitespace-pre-line") ? classes : `${classes} whitespace-pre-line`.trim();
   return <DetailsText text={text} className={plain} quote={quote} />;
 }

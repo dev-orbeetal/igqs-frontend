@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
 import {
   AboutEditor,
   AdmissionEditor,
@@ -31,6 +32,7 @@ export default async function StaffContentSectionPage({
 }) {
   const { locale, section } = await params;
   setRequestLocale(locale);
+  if (section === "messages") redirect({ href: "/content/contact/messages", locale });
   const Editor = sections[section as keyof typeof sections];
   if (!Editor) notFound();
 

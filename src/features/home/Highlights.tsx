@@ -2,6 +2,7 @@
 
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { Award, GraduationCap, Sparkles, Users } from "lucide-react";
+import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";
 import { TextRise } from "@/components/motion/TextRise";
@@ -93,7 +94,7 @@ function CountValue({ value: authored, delay = 0 }: { value: string; delay?: num
   return <motion.span ref={ref}>{display}</motion.span>;
 }
 
-export function Highlights({ items, label, title }: { items: Highlight[]; label: string; title?: string }) {
+export function Highlights({ items, label, title, image }: { items: Highlight[]; label: string; title?: string; image?: string }) {
   if (!items.length) return null;
   const heading = title || label;
 
@@ -105,7 +106,12 @@ export function Highlights({ items, label, title }: { items: Highlight[]; label:
     >
       <ArchCorner id="stats-arch-left" side="left" />
       <ArchCorner id="stats-arch-right" side="right" />
-      <div className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="section-shell relative py-8 sm:py-10">
+        {image ? (
+          <div className="img-frame relative mb-6 aspect-[21/9] overflow-hidden">
+            <Image src={image} alt={heading} fill className="object-cover" sizes="(min-width: 1024px) 1200px, 100vw" />
+          </div>
+        ) : null}
         <TextRise
           as="h2"
           text={heading}

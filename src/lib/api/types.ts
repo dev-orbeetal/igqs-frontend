@@ -1,3 +1,5 @@
+import type { BlockItem } from "@/features/home/blocks";
+
 export type ApplicationDetail = {
   application_id: string;
   receipt_id: string;
@@ -144,6 +146,7 @@ export type Grade = {
   description_texts?: LocaleText;
   subjects: { id: number; name: string; category: string; description: string }[];
   documents: { id: number; title: string; download_url: string }[];
+  image?: string;
 };
 
 export type LocaleText = {
@@ -190,7 +193,9 @@ export type HomePayload = {
     fee_pay_texts?: LocaleText;
   };
   hero_images: string[];
-  sections?: { id: number; title: string; description: string }[];
+  sections?: { id: number; title: string; description: string; image?: string }[];
+  section_images?: Record<string, string>;
+  blocks?: Record<string, BlockItem[]>;
   highlights: { id: number; value: string; label: string; icon: string }[];
   why_choose: { id: number; title: string; description: string; icon: string; image: string }[];
   testimonials: {
@@ -242,4 +247,5 @@ export type AboutPayload = {
     description: string;
     image_url: string;
   }[];
+  section_images?: Record<string, string>;
 };

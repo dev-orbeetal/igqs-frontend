@@ -8,6 +8,7 @@ import { Card } from "./CmsChrome";
 import { ItemEditor, ItemTable } from "./CollectionBlock";
 import { useMeta } from "./hooks";
 import { type GalleryPanel } from "./panels";
+import { SectionImageField } from "./SectionImageField";
 
 export function GalleryManager({ id, panel }: { id?: string; panel?: GalleryPanel }) {
   const t = useTranslations("cms");
@@ -15,12 +16,15 @@ export function GalleryManager({ id, panel }: { id?: string; panel?: GalleryPane
   const fields = albumFields(meta?.gallery_categories ?? []);
   if (!id) {
     return (
+      <div className="space-y-6">
+        <SectionImageField page="gallery" sectionKey="gallery" label={t("gallery")} />
       <ItemTable
         path="/api/staff/albums/"
         hrefBase="/content/gallery"
         titleField="title_en"
         extra={(row) => String(row.category)}
       />
+      </div>
     );
   }
   const base = `/content/gallery/${id}`;

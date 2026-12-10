@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/seo/PageIntro";
 import { apiGet } from "@/lib/api/client";
 import { type GalleryAlbum } from "@/lib/api/types";
 import { translatedPageMetadata } from "@/lib/seo";
+import { SectionBanner } from "@/features/home/SectionPhoto";
 
 export async function generateMetadata({
   params,
@@ -35,6 +36,7 @@ export default async function GalleryPage({
           { name: t("title"), path: "/gallery" },
         ]}
       />
+      <SectionBanner page="gallery" sectionKey="gallery" alt={t("title")} />
       <section className="section-cream section-pad">
         <div className="section-shell">
           <GalleryGrid albums={albums} />

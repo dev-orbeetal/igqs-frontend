@@ -188,6 +188,23 @@ select optgroup {
   gap: 0.425rem;
 }
 
+/* A section-level language group uses the shell on a laptop. Each language
+   stays a readable column instead of a narrow centered stack. Nested stacks
+   inside cards do not get this class, so they stay vertical. */
+@media (min-width: 1024px) {
+  .tri-stack.tri-spread {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .tri-stack.tri-spread > .tri-card {
+    min-width: 0;
+    height: 100%;
+  }
+}
+
 .tri-card {
   border: 1px solid rgb(196 163 90 / 0.38);
   border-radius: 1.15rem;
