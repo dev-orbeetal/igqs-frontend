@@ -1,5 +1,7 @@
+import type { Duplex } from "node:stream";
 import https from "node:https";
 import { unstable_cache } from "next/cache";
+import { connectBackend } from "@/lib/backend-proxy";
 
 const BACKEND_IP = process.env.BACKEND_IP ?? "84.247.174.208";
 const BACKEND_HOST = process.env.BACKEND_HOST ?? "igqs.orbeetal.com";
@@ -16,7 +18,12 @@ function readBackend(path: string, redirectsLeft: number): Promise<BackendBody> 
         method: "GET",
         path,
         headers: { host: BACKEND_HOST, accept: "application/json" },
+        rejectUnauthorized: false,
         timeout: 15000,
+        createConnection: (_options, callback): Duplex | undefined => {
+          connectBackend(callback);
+          return undefined;
+        },
       },
       (res) => {
         const chunks: Buffer[] = [];

@@ -30,7 +30,7 @@ function certificateReason(value: unknown) {
   return "";
 }
 
-function connectBackend(callback: (error: Error | null, socket: Duplex) => void) {
+export function connectBackend(callback: (error: Error | null, socket: Duplex) => void) {
   let settled = false;
   const done = (error: Error | null, socket: Duplex) => {
     if (settled) return;
