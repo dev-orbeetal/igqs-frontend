@@ -21,7 +21,7 @@ const ACTIVITIES = [
     ar: "التدريب على التلاوة القرآنية الأصيلة والقراءات، مع تضمين أسلوبي الحدر (التلاوة السريعة) والترتيل (التلاوة المتأنية ذات الإيقاع المنتظم).",
   },
   {
-    image: "/home/cultural/cultural-music.jpg",
+    image: "/home/cultural/cultural-nasheed.jpg",
     bn: "ইসলামিক সংগীত প্রশিক্ষণ",
     en: "Islamic Music Training",
     ar: "التدريب على الموسيقى الإسلامية",
