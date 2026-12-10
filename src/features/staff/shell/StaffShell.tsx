@@ -38,6 +38,8 @@ type NavLink = {
   icon: LucideIcon;
   match: boolean;
   external?: boolean;
+  /** Kept in the menu source, omitted from the admin sidebar for now. */
+  hidden?: boolean;
 };
 
 export function StaffShell({ children }: { children: React.ReactNode }) {
@@ -125,7 +127,7 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
     {
       label: t("navSupport"),
       links: [
-        { href: "/staff-support", label: t("supportMail"), icon: Mail, match: false, external: true },
+        { href: "/staff-support", label: t("supportMail"), icon: Mail, match: false, external: true, hidden: true },
       ],
     },
   ];
@@ -153,10 +155,13 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
           <p className="mt-3 text-center text-xs tracking-wide text-white/70">{t("kicker")}</p>
         </div>
         <nav className="flex flex-1 flex-col gap-1 overflow-y-auto text-sm">
-          {groups.map((group) => (
+          {groups.map((group) => {
+            const visible = group.links.filter((link) => !link.hidden);
+            if (visible.length === 0) return null;
+            return (
             <div key={group.label} className="mb-2">
               <p className="px-3 pt-2 text-[13.75px] font-semibold uppercase tracking-[0.16em] text-white/70">{group.label}</p>
-              {group.links.map((link) => {
+              {visible.map((link) => {
                 const Icon = link.icon;
                 const className = `mt-1 flex items-center gap-2 rounded-lg px-3 py-2 font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-igqs-gold ${
                   link.match ? "bg-white/20 font-semibold text-white" : "text-[#dbe7f3] hover:bg-white/10 active:bg-white/15"
@@ -188,7 +193,8 @@ export function StaffShell({ children }: { children: React.ReactNode }) {
                 );
               })}
             </div>
-          ))}
+            );
+          })}
         </nav>
         <div className="border-t border-white/10 pt-3">
           <div className="font-bold text-white">{user?.name || user?.username}</div>
