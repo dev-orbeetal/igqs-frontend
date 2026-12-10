@@ -1,5 +1,7 @@
 import type { IncomingHttpHeaders } from "node:http";
+import type { Duplex } from "node:stream";
 import https from "node:https";
+import tls from "node:tls";
 import { NextResponse } from "next/server";
 
 const BACKEND_IP = process.env.BACKEND_IP ?? "84.247.174.208";
@@ -19,6 +21,42 @@ type BackendResult = {
   body: Buffer;
 };
 
+// igqs.orbeetal.com has no public DNS record, so Let's Encrypt cannot renew it.
+// The certificate expired on 9 Dec 2026. Accept that expired certificate only
+// when the hostname still matches and the chain is otherwise trusted.
+function certificateReason(value: unknown) {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && "code" in value) return String(value.code ?? "");
+  return "";
+}
+
+function connectBackend(callback: (error: Error | null, socket: Duplex) => void) {
+  let settled = false;
+  const done = (error: Error | null, socket: Duplex) => {
+    if (settled) return;
+    settled = true;
+    callback(error, socket);
+  };
+  const socket = tls.connect({
+    host: BACKEND_IP,
+    port: 443,
+    servername: BACKEND_HOST,
+    rejectUnauthorized: false,
+  });
+  socket.once("error", (error) => done(error, socket));
+  socket.once("secureConnect", () => {
+    const identityError = tls.checkServerIdentity(BACKEND_HOST, socket.getPeerCertificate());
+    const reason = certificateReason(socket.authorizationError);
+    const trusted = socket.authorized || reason === "CERT_HAS_EXPIRED";
+    if (identityError || !trusted) {
+      socket.destroy();
+      done(identityError ?? new Error(reason || "Backend certificate was rejected"), socket);
+      return;
+    }
+    done(null, socket);
+  });
+}
+
 function requestBackend(
   method: string,
   path: string,
@@ -33,7 +71,12 @@ function requestBackend(
         method,
         path,
         headers: { ...headers, host: BACKEND_HOST },
+        rejectUnauthorized: false,
         timeout: 15000,
+        createConnection: (_options, callback): Duplex | undefined => {
+          connectBackend(callback);
+          return undefined;
+        },
       },
       (res) => {
         const chunks: Buffer[] = [];
